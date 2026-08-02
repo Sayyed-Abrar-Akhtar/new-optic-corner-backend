@@ -42,6 +42,7 @@ export async function GET() {
     const dbOrders = await Order.find({}).sort({ createdAt: -1 });
 
     const mapped = dbOrders.map((o) => ({
+      id: o._id.toString(),
       orderId: o.orderId,
       customerName: o.customerName,
       customerPhone: o.customerPhone,
@@ -79,12 +80,15 @@ export async function POST(request: Request) {
       status,
     } = body;
 
+    // prescriptionFileUrl is only mandatory when prescriptionMethod is 'upload'
+    const isPrescriptionFileMissing = prescriptionMethod === "upload" && !prescriptionFileUrl;
+
     if (
       !customerName ||
       !customerPhone ||
       !deliveryAddress ||
       !prescriptionMethod ||
-      !prescriptionFileUrl ||
+      isPrescriptionFileMissing ||
       !cartItems ||
       !Array.isArray(cartItems) ||
       cartItems.length === 0
@@ -92,28 +96,33 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error:
-            "Required fields name, phone, address, prescriptionMethod, prescriptionFileUrl, or cartItems are missing.",
+            "Required fields (customerName, customerPhone, deliveryAddress, prescriptionMethod, prescriptionFileUrl if upload, and cartItems) are missing or invalid.",
         },
         { status: 400 },
       );
     }
 
+    // Auto-generate orderId since it's required by Schema
+    const orderId = `NOC-${Math.floor(100000 + Math.random() * 900000)}`;
+
     const newOrder = await Order.create({
+      orderId,
       customerName,
       customerPhone,
       deliveryAddress,
       prescriptionMethod,
-      prescriptionFileUrl,
+      prescriptionFileUrl: prescriptionFileUrl || undefined,
       manualValues,
       cartItems,
       additionalNotes,
-      status,
+      status: status || "pending",
     });
 
     return NextResponse.json({
       success: true,
       order: {
         id: newOrder._id.toString(),
+        orderId: newOrder.orderId,
         customerName: newOrder.customerName,
         customerPhone: newOrder.customerPhone,
         deliveryAddress: newOrder.deliveryAddress,

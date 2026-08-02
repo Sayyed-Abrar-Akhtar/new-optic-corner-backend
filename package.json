@@ -6,7 +6,8 @@
     "dev": "next dev -p 3001",
     "build": "next build",
     "start": "next start -p 3001",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed": "npx tsx src/scripts/seed.ts"
   },
   "dependencies": {
     "cloudinary": "^2.10.0",

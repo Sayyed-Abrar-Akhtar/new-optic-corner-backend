@@ -70,7 +70,7 @@ export async function POST(request: Request) {
       category,
       price,
       tag,
-      image,
+      image: image || "https://images.unsplash.com/photo-1591076482161-42ce6da69f67",
       desc,
       shape,
       duration,
