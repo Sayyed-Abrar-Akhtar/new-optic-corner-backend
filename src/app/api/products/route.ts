@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/db";
 import Product from "@/models/Product";
+import { verifyAdminRequest, adminUnauthorized } from "@/lib/admin-auth";
 
 // Mock fallbacks in case database is in transit state or local mode
 const fallbackProducts = [
@@ -51,7 +52,7 @@ export async function GET() {
   }
 }
 
-export async function POST(request: Request) {
+export async function POST(request: Request) {\n  if (!verifyAdminRequest(request)) return adminUnauthorized();
   try {
     await connectToDatabase();
     const body = await request.json();
