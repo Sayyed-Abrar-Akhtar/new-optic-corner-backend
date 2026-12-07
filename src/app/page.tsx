@@ -47,7 +47,7 @@ interface OrderRecord {
   };
   cartItems: OrderItem[];
   additionalNotes?: string;
-  status: "pending" | "processing" | "completed" | "cancelled";
+  status: "pending" | "confirmed" | "dispatched" | "delivered" | "cancelled" | "processing" | "completed";
   createdAt: string;
 }
 
@@ -100,6 +100,26 @@ export default function AdminDashboardPage() {
       }
     } catch (err) {
       console.error(err);
+    }
+  }
+
+  async function handleOrderStatusChange(orderId: string, status: "confirmed" | "dispatched" | "delivered" | "cancelled") {
+    try {
+      const response = await fetch(`/api/orders/${encodeURIComponent(orderId)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ status }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        alert(data.error || "Could not update order status.");
+        return;
+      }
+      setOrders((current) => current.map((order) => order.orderId === orderId ? { ...order, status } : order));
+    } catch (error) {
+      console.error(error);
+      alert("Network error while updating order status.");
     }
   }
 
@@ -319,9 +339,23 @@ export default function AdminDashboardPage() {
                             {new Date(order.createdAt).toLocaleString()}
                           </span>
                         </div>
-                        <span className="bg-emerald-500/15 text-emerald-500 font-bold text-[10px] uppercase px-2 py-0.5 rounded-full border border-emerald-500/20 inline-block self-start">
-                          {order.status || "pending"}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="bg-emerald-500/15 text-emerald-500 font-bold text-[10px] uppercase px-2 py-1 rounded-full border border-emerald-500/20">
+                            {order.status || "pending"}
+                          </span>
+                          <select
+                            aria-label={`Update status for ${order.orderId}`}
+                            value={["confirmed", "dispatched", "delivered", "cancelled"].includes(order.status) ? order.status : ""}
+                            onChange={(event) => handleOrderStatusChange(order.orderId, event.target.value as "confirmed" | "dispatched" | "delivered" | "cancelled")}
+                            className="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-[10px] font-bold"
+                          >
+                            <option value="" disabled>Update status</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="dispatched">Dispatched</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                          </select>
+                        </div>
                       </div>
 
                       {/* Customer metrics */}
