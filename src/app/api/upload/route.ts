@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { uploadToCloudinary } from "@/lib/cloudinary";
+import { verifyAdminRequest, adminUnauthorized } from "@/lib/admin-auth";
 
-export async function POST(request: Request) {
+export async function POST(request: Request) {\n  if (!verifyAdminRequest(request)) return adminUnauthorized();
   try {
     const formData = await request.formData();
     const file = formData.get("file") as File | null;
