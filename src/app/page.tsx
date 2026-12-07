@@ -30,6 +30,7 @@ interface OrderRecord {
   orderId: string;
   customerName: string;
   customerPhone: string;
+  customerEmail?: string;
   deliveryAddress: string;
   prescriptionMethod: "upload" | "manual" | "none";
   prescriptionFileUrl?: string;
@@ -329,6 +330,16 @@ export default function AdminDashboardPage() {
                           <User className="w-4 h-4 text-blue-500" />
                           <span><strong>Name:</strong> {order.customerName}</span>
                         </div>
+                        <div className="flex items-center space-x-2 text-slate-600 dark:text-slate-400">
+                          <Phone className="w-4 h-4 text-emerald-500" />
+                          <span><strong>Phone:</strong> {order.customerPhone}</span>
+                        </div>
+                        {order.customerEmail && (
+                          <div className="flex items-center space-x-2 text-slate-600 dark:text-slate-400">
+                            <span className="font-bold text-blue-500">@</span>
+                            <span><strong>Email:</strong> {order.customerEmail}</span>
+                          </div>
+                        )}
                         <div className="flex items-center space-x-2 text-slate-600 dark:text-slate-400">
                           <Phone className="w-4 h-4 text-emerald-500" />
                           <span><strong>Phone:</strong> {order.customerPhone}</span>
