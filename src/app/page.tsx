@@ -34,6 +34,9 @@ interface OrderRecord {
   deliveryAddress: string;
   prescriptionMethod: "upload" | "manual" | "none";
   prescriptionFileUrl?: string;
+  prescriptionPublicId?: string;
+  prescriptionResourceType?: string;
+  prescriptionFormat?: string;
   manualValues?: {
     odSph?: string;
     odCyl?: string;
@@ -387,14 +390,24 @@ export default function AdminDashboardPage() {
                             <FileText className="w-4 h-4" />
                             <span>Prescription Upload Card</span>
                           </div>
-                          {order.prescriptionFileUrl && (
+                          {order.prescriptionPublicId && (
                             <a
-                              href={order.prescriptionFileUrl}
+                              href={`/api/orders/${encodeURIComponent(order.orderId)}/prescription`}
                               target="_blank"
                               rel="noreferrer"
                               className="text-blue-600 dark:text-blue-400 font-bold hover:underline"
                             >
-                              🔗 View Uploaded Prescription Document/Image
+                              🔒 View Private Prescription (secure 5-minute link)
+                            </a>
+                          )}
+                          {!order.prescriptionPublicId && order.prescriptionFileUrl && (
+                            <a
+                              href={order.prescriptionFileUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-amber-600 dark:text-amber-400 font-bold hover:underline"
+                            >
+                              ⚠️ View Legacy Public Prescription File
                             </a>
                           )}
                         </div>
