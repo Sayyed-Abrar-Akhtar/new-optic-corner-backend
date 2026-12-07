@@ -105,22 +105,25 @@ export default function AdminDashboardPage() {
   useEffect(() => {
     // Session authentication check on mount wrapped inside asynchronous block to satisfy React cascading render checks
     const checkAuthentication = async () => {
-      const auth = localStorage.getItem("noc_admin_auth");
-      if (!auth || auth !== "true") {
-        router.push("/login");
-      } else {
+      try {
+        const response = await fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store" });
+        if (!response.ok) {
+          router.replace("/login");
+          return;
+        }
         setIsAuth(true);
         await fetchOrders();
         await fetchProducts();
+      } catch {
+        router.replace("/login");
       }
     };
     checkAuthentication();
   }, [router]);
 
   const handleLogout = () => {
-    document.cookie = "noc_admin_session=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT;";
-    localStorage.removeItem("noc_admin_auth");
-    router.push("/login");
+    fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" })
+      .finally(() => router.replace("/login"));
   };
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
