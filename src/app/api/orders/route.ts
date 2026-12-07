@@ -108,7 +108,7 @@ export async function POST(request: Request) {
       manualValues,
       cartItems,
       additionalNotes,
-      status: status || "pending",
+      status: "pending",
     });
 
     return NextResponse.json({
