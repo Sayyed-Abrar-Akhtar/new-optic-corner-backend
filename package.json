@@ -6,7 +6,8 @@
     "dev": "next dev -p 3001",
     "build": "next build",
     "start": "next start -p 3001",
-    "lint": "eslint",\n    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "lint": "eslint",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "seed": "npx tsx src/scripts/seed.ts"
   },
   "dependencies": {
