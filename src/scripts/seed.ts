@@ -2,7 +2,19 @@ import mongoose from "mongoose";
 import { connectToDatabase } from "../lib/db";
 import Product from "../models/Product";
 
-const sampleProducts = [
+type SeedProduct = {
+  name: string;
+  category: "sunglasses" | "powerglasses" | "contactlens" | "bluecut";
+  price: number;
+  tag?: string;
+  image: string;
+  desc: string;
+  shape?: string;
+  duration?: string;
+  lensType?: string;
+};
+
+const sampleProducts: SeedProduct[] = [
   {
     name: "Polarized Retro Aviators",
     category: "sunglasses",
