@@ -16,7 +16,8 @@ function allowedOrigins() {
 export function middleware(request: NextRequest) {
   const origin = request.headers.get("origin");
   const allowed = allowedOrigins();
-  if (origin && !allowed.has(origin)) {
+  const isMutation = ["POST", "PUT", "PATCH", "DELETE"].includes(request.method);
+  if ((origin && !allowed.has(origin)) || (isMutation && (!origin || !allowed.has(origin)))) {
     return new NextResponse(null, { status: 403 });
   }
 
