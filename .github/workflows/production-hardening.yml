@@ -3,8 +3,6 @@ name: Production hardening checks
 on:
   pull_request:
     branches: [main, master]
-  push:
-    branches: [production-hardening-dec-2026]
 
 jobs:
   verify:
