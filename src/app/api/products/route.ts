@@ -3,28 +3,6 @@ import { connectToDatabase } from "@/lib/db";
 import Product from "@/models/Product";
 import { verifyAdminRequest, adminUnauthorized } from "@/lib/admin-auth";
 
-// Mock fallbacks in case database is in transit state or local mode
-const fallbackProducts = [
-  {
-    id: "sunglasses-1",
-    name: "Classic Sunglasses",
-    category: "sunglasses",
-    price: 850,
-    tag: "newin",
-    image: "🕶️",
-    desc: "UV protected premium finish black aviators with durable metallic frame.",
-  },
-  {
-    id: "power-glasses-1",
-    name: "Acetate Power Frame",
-    category: "powerglasses",
-    price: 850,
-    tag: "newin",
-    image: "👓",
-    desc: "Lightweight flexible arms with custom frame structure.",
-  },
-];
-
 export async function GET() {
   try {
     await connectToDatabase();
