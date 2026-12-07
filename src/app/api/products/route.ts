@@ -44,11 +44,10 @@ export async function GET() {
       lensType: p.lensType,
     }));
 
-    // Merge with defaults for seamless out-of-the-box experience
-    return NextResponse.json({ products: [...mapped, ...fallbackProducts] });
+    return NextResponse.json({ products: mapped });
   } catch (error) {
-    console.error("GET products error, returning defaults:", error);
-    return NextResponse.json({ products: fallbackProducts });
+    console.error("GET products error:", error);
+    return NextResponse.json({ error: "Unable to load products." }, { status: 500 });
   }
 }
 
