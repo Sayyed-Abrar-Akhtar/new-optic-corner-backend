@@ -29,7 +29,8 @@ export async function GET() {
   }
 }
 
-export async function POST(request: Request) {\n  if (!verifyAdminRequest(request)) return adminUnauthorized();
+export async function POST(request: Request) {
+  if (!verifyAdminRequest(request)) return adminUnauthorized();
   try {
     await connectToDatabase();
     const body = await request.json();
