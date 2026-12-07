@@ -8,6 +8,9 @@ export interface IOrder extends Document {
   deliveryAddress: string;
   prescriptionMethod: "upload" | "manual" | "none";
   prescriptionFileUrl?: string;
+  prescriptionPublicId?: string;
+  prescriptionResourceType?: string;
+  prescriptionFormat?: string;
   manualValues?: {
     odSph?: string;
     odCyl?: string;
@@ -46,6 +49,9 @@ const OrderSchema: Schema<IOrder> = new Schema(
       enum: ["upload", "manual", "none"],
     },
     prescriptionFileUrl: { type: String },
+    prescriptionPublicId: { type: String },
+    prescriptionResourceType: { type: String, enum: ["image", "raw", "video"] },
+    prescriptionFormat: { type: String },
     manualValues: {
       odSph: { type: String },
       odCyl: { type: String },
