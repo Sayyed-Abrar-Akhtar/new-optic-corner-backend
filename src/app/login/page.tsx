@@ -12,22 +12,26 @@ export default function AdminLoginPage() {
   const [errorMsg, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setErrorMessage("");
-
-    // Standard secure hardcoded credentials (or matching .env)
-    const adminUser = process.env.NEXT_PUBLIC_ADMIN_USER || "admin";
-    const adminPass = process.env.NEXT_PUBLIC_ADMIN_PASS || "nocadmin2026";
-
-    if (username === adminUser && password === adminPass) {
-      // Set simple cookie/session token
-      document.cookie = "noc_admin_session=true; path=/; max-age=86400";
-      localStorage.setItem("noc_admin_auth", "true");
-      router.push("/");
-    } else {
-      setErrorMessage("Invalid username or password coordinates!");
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        setErrorMessage(data.error || "Unable to sign in.");
+        setIsLoading(false);
+        return;
+      }
+      router.replace("/");
+    } catch {
+      setErrorMessage("Unable to reach the admin server. Please try again.");
       setIsLoading(false);
     }
   };
