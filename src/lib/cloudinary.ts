@@ -16,16 +16,7 @@ export async function uploadToCloudinary(
 ): Promise<UploadResult> {
   const configured = Boolean(process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_API_KEY && process.env.CLOUDINARY_API_SECRET);
   if (!configured) {
-    if (options.access === "authenticated") {
-      throw new Error("Cloudinary credentials are required for secure prescription storage.");
-    }
-    console.warn("Cloudinary keys not provided, mocking public product-image upload.");
-    const stamp = Date.now();
-    return {
-      secure_url: "https://res.cloudinary.com/new-optic-corner-abdul/image/upload/mocked-upload-" + stamp + ".jpg",
-      public_id: "mocked-" + stamp,
-      resource_type: "image",
-    };
+    throw new Error("Cloudinary credentials are required for real asset storage.");
   }
 
   return new Promise((resolve, reject) => {
