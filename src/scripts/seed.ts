@@ -1,7 +1,6 @@
 import mongoose from "mongoose";
 import { connectToDatabase } from "../lib/db";
 import Product from "../models/Product";
-import Order from "../models/Order";
 
 const sampleProducts = [
   {
@@ -86,18 +85,16 @@ async function seed() {
     await connectToDatabase();
     console.log("Connected to database successfully!");
 
-    // Clear existing products and orders
-    console.log("Clearing existing products and orders...");
-    await Product.deleteMany({});
-    await Order.deleteMany({});
-
-    // Seed products
-    console.log(`Seeding ${sampleProducts.length} products...`);
-    const seededProducts = await Product.insertMany(sampleProducts);
-    console.log("Seeded products successfully!");
-
-    // Seed sample orders referencing the new product IDs
-    console.log("Seeding sample orders...");
+    // Upsert demo catalogue items without deleting live products or customer orders.
+    console.log(`Upserting ${sampleProducts.length} sample products...`);
+    await Product.bulkWrite(sampleProducts.map((product) => ({
+      updateOne: {
+        filter: { name: product.name, category: product.category },
+        update: { $setOnInsert: product },
+        upsert: true,
+      },
+    })));
+    console.log("Sample catalogue upsert completed.");
     const p1 = seededProducts[2]; // Titanium Round Frame
     const p2 = seededProducts[6]; // CyberShield Anti-Glare
 
