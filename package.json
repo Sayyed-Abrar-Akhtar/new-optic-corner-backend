@@ -1,31 +1,38 @@
 {
-  "name": "admin-app",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev -p 3001",
-    "build": "next build",
-    "start": "next start -p 3001",
-    "lint": "eslint",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "seed": "npx tsx src/scripts/seed.ts"
-  },
-  "dependencies": {
-    "cloudinary": "^2.10.0",
-    "lucide-react": "^1.24.0",
-    "mongoose": "^9.7.4",
-    "next": "^16.2.12",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10.8.0",
-    "eslint-config-next": "^0.2.4",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+  "result": {
+    "items": [
+      {
+        "command": {
+          "id": "cmd_ab2e919e88fa46dd8c4abd878bb7",
+          "name": "cat",
+          "args": [
+            "package.json"
+          ],
+          "cwd": "/vercel/new-optic-corner-backend",
+          "sessionId": "sbx_Kuf4ZCOC0uYWXt0mUTBBoAswbXHX",
+          "startedAt": 1796650552640,
+          "exitCode": null
+        }
+      },
+      {
+        "command": {
+          "id": "cmd_ab2e919e88fa46dd8c4abd878bb7",
+          "name": "cat",
+          "args": [
+            "package.json"
+          ],
+          "cwd": "/vercel/new-optic-corner-backend",
+          "sessionId": "sbx_Kuf4ZCOC0uYWXt0mUTBBoAswbXHX",
+          "startedAt": 1796650552640,
+          "exitCode": 0,
+          "durationMs": 2
+        }
+      }
+    ],
+    "context": {
+      "totalItems": 2,
+      "returnedItems": 2,
+      "truncated": false
+    }
   }
 }
