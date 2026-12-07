@@ -28,7 +28,7 @@ export interface IOrder extends Document {
     image?: string;
   }>;
   additionalNotes?: string;
-  status: "pending" | "processing" | "completed" | "cancelled";
+  status: "pending" | "confirmed" | "dispatched" | "delivered" | "cancelled" | "processing" | "completed";
   createdAt: Date;
   updatedAt: Date;
 }
@@ -71,7 +71,7 @@ const OrderSchema: Schema<IOrder> = new Schema(
     status: {
       type: String,
       required: true,
-      enum: ["pending", "processing", "completed", "cancelled"],
+      enum: ["pending", "confirmed", "dispatched", "delivered", "cancelled", "processing", "completed"],
       default: "pending",
     },
   },
