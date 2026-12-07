@@ -9,7 +9,8 @@ interface RouteParams {
   }>;
 }
 
-export async function DELETE(request: Request, { params }: RouteParams) {\n  if (!verifyAdminRequest(request)) return adminUnauthorized();
+export async function DELETE(request: Request, { params }: RouteParams) {
+  if (!verifyAdminRequest(request)) return adminUnauthorized();
   try {
     await connectToDatabase();
     
