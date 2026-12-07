@@ -205,7 +205,7 @@ npm run dev
 ### 3. Media Upload Endpoint
 
 #### **POST /api/upload**
-- **Description**: Uploads prescription files or product frame images. Uses Cloudinary under the hood. If Cloudinary credentials are not configured, it automatically falls back to simulated development mock uploads.
+- **Description**: Uploads prescription files or product frame images. Uses Cloudinary under the hood. Cloudinary credentials are required; uploads fail closed if they are not configured. Prescription files are stored as authenticated assets and are delivered through short-lived signed URLs after admin authorization.
 - **Request Body**: `multipart/form-data` with a `file` field.
 - **CURL Command**:
   ```bash
