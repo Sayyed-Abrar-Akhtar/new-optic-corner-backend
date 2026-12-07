@@ -1,0 +1,6 @@
+import {NextResponse} from "next/server";
+import {ADMIN_SESSION_COOKIE,ADMIN_SESSION_MAX_AGE,createAdminSession,verifyAdminCredentials} from "@/lib/admin-auth";
+export const runtime="nodejs";
+export async function POST(request:Request){
+ try{const b:unknown=await request.json();if(!b||typeof b!=="object"||Array.isArray(b))return NextResponse.json({error:"Invalid login request."},{status:400});const c=b as Record<string,unknown>;if(typeof c.username!=="string"||typeof c.password!=="string")return NextResponse.json({error:"Username and password required."},{status:400});if(!verifyAdminCredentials(c.username,c.password))return NextResponse.json({error:"Invalid username or password."},{status:401});const r=NextResponse.json({success:true});r.cookies.set({name:ADMIN_SESSION_COOKIE,value:createAdminSession(),httpOnly:true,secure:process.env.NODE_ENV==="production",sameSite:"strict",path:"/",maxAge:ADMIN_SESSION_MAX_AGE});r.headers.set("Cache-Control","no-store");return r;}catch(e){console.error("Login error",e);return NextResponse.json({error:"Unable to complete login."},{status:500});}
+}

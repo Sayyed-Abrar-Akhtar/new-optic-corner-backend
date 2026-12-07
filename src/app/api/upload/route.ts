@@ -1,34 +1,3 @@
-import { NextResponse } from "next/server";
-import { uploadToCloudinary } from "@/lib/cloudinary";
-
-export async function POST(request: Request) {
-  try {
-    const formData = await request.formData();
-    const file = formData.get("file") as File | null;
-
-    if (!file) {
-      return NextResponse.json(
-        { error: "No file was selected for upload." },
-        { status: 400 }
-      );
-    }
-
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-
-    // Call Cloudinary stream upload helper
-    const uploadResult = await uploadToCloudinary(buffer, "new-optic-corner-frames");
-
-    return NextResponse.json({
-      success: true,
-      url: uploadResult.secure_url,
-      publicId: uploadResult.public_id,
-    });
-  } catch (error) {
-    console.error("Cloudinary upload api route error:", error);
-    return NextResponse.json(
-      { error: "Internal Server Error during upload process." },
-      { status: 500 }
-    );
-  }
-}
+import {NextResponse} from "next/server";import {isAdminRequest} from "@/lib/admin-auth";import {uploadToCloudinary} from "@/lib/cloudinary";
+export const runtime="nodejs";const max=5*1024*1024;const types=new Set(["image/jpeg","image/png","image/webp","image/avif"]);
+export async function POST(request:Request){if(!isAdminRequest(request))return NextResponse.json({error:"Unauthorized."},{status:401});try{const f=await request.formData();const file=f.get("file");if(!(file instanceof File))return NextResponse.json({error:"Image required."},{status:400});if(!types.has(file.type))return NextResponse.json({error:"JPEG, PNG, WebP, or AVIF only."},{status:415});if(file.size<1||file.size>max)return NextResponse.json({error:"Image must be 5 MB or smaller."},{status:413});const r=await uploadToCloudinary(Buffer.from(await file.arrayBuffer()),"new-optic-corner-frames");return NextResponse.json({success:true,url:r.secure_url,publicId:r.public_id},{headers:{"Cache-Control":"no-store"}});}catch(e){console.error("Upload error",e);return NextResponse.json({error:"Upload unavailable."},{status:503});}}

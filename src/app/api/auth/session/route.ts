@@ -1,0 +1,2 @@
+import {NextResponse} from "next/server";import {isAdminRequest} from "@/lib/admin-auth";
+export async function GET(request:Request){const r=NextResponse.json({authenticated:isAdminRequest(request)});r.headers.set("Cache-Control","no-store");return r;}
