@@ -4,6 +4,7 @@ export interface IOrder extends Document {
   orderId: string;
   customerName: string;
   customerPhone: string;
+  customerEmail?: string;
   deliveryAddress: string;
   prescriptionMethod: "upload" | "manual" | "none";
   prescriptionFileUrl?: string;
@@ -37,6 +38,7 @@ const OrderSchema: Schema<IOrder> = new Schema(
     orderId: { type: String, required: true, unique: true },
     customerName: { type: String, required: true },
     customerPhone: { type: String, required: true },
+    customerEmail: { type: String },
     deliveryAddress: { type: String, required: true },
     prescriptionMethod: {
       type: String,
