@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/db";
 import Order from "@/models/Order";
+import { verifyAdminRequest, adminUnauthorized } from "@/lib/admin-auth";
 
 // Elegant mock fallback logs
 const fallbackOrders = [
@@ -36,30 +37,22 @@ const fallbackOrders = [
   },
 ];
 
-export async function GET() {
+export async function GET(request: Request) {
+  if (!verifyAdminRequest(request)) return adminUnauthorized();
   try {
     await connectToDatabase();
-    const dbOrders = await Order.find({}).sort({ createdAt: -1 });
-
-    const mapped = dbOrders.map((o) => ({
-      id: o._id.toString(),
-      orderId: o.orderId,
-      customerName: o.customerName,
-      customerPhone: o.customerPhone,
-      deliveryAddress: o.deliveryAddress,
-      prescriptionMethod: o.prescriptionMethod,
-      prescriptionFileUrl: o.prescriptionFileUrl,
-      manualValues: o.manualValues,
-      cartItems: o.cartItems,
-      additionalNotes: o.additionalNotes,
-      status: o.status,
-      createdAt: o.createdAt.toISOString(),
-    }));
-
-    return NextResponse.json({ orders: [...mapped, ...fallbackOrders] });
+    const orders = await Order.find({}).sort({ createdAt: -1 }).lean();
+    return NextResponse.json({ orders: orders.map((order) => ({
+      ...order,
+      id: String(order._id),
+      _id: undefined,
+      __v: undefined,
+      createdAt: order.createdAt?.toISOString(),
+      updatedAt: order.updatedAt?.toISOString(),
+    })) });
   } catch (error) {
-    console.error("GET orders error, returning defaults:", error);
-    return NextResponse.json({ orders: fallbackOrders });
+    console.error("GET orders error:", error);
+    return NextResponse.json({ error: "Unable to load orders." }, { status: 500 });
   }
 }
 
