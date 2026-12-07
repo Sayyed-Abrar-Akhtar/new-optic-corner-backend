@@ -12,24 +12,13 @@ export default function AdminLoginPage() {
   const [errorMsg, setErrorMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setErrorMessage("");
-
-    // Standard secure hardcoded credentials (or matching .env)
-    const adminUser = process.env.NEXT_PUBLIC_ADMIN_USER || "admin";
-    const adminPass = process.env.NEXT_PUBLIC_ADMIN_PASS || "nocadmin2026";
-
-    if (username === adminUser && password === adminPass) {
-      // Set simple cookie/session token
-      document.cookie = "noc_admin_session=true; path=/; max-age=86400";
-      localStorage.setItem("noc_admin_auth", "true");
-      router.push("/");
-    } else {
-      setErrorMessage("Invalid username or password coordinates!");
-      setIsLoading(false);
-    }
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault(); setIsLoading(true); setErrorMessage("");
+    try {
+      const response = await fetch("/api/auth/login", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username,password})});
+      if(!response.ok){const result=await response.json().catch(()=>({}));setErrorMessage(result.error||"Invalid username or password.");setIsLoading(false);return;}
+      router.replace("/");
+    } catch {setErrorMessage("Authentication service unavailable. Please try again.");setIsLoading(false);}
   };
 
   return (
