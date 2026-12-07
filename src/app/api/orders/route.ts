@@ -3,40 +3,6 @@ import { connectToDatabase } from "@/lib/db";
 import Order from "@/models/Order";
 import { verifyAdminRequest, adminUnauthorized } from "@/lib/admin-auth";
 
-// Elegant mock fallback logs
-const fallbackOrders = [
-  {
-    orderId: "NOC-842918",
-    customerName: "Ram Bahadur",
-    customerPhone: "+977 9849146927",
-    deliveryAddress: "New Road, Kathmandu",
-    prescriptionMethod: "manual",
-    manualValues: {
-      odSph: "-1.50",
-      odCyl: "-0.50",
-      odAxis: "180",
-      odAdd: "0",
-      osSph: "-1.75",
-      osCyl: "0.00",
-      osAxis: "0",
-      osAdd: "0",
-      pd: "63mm",
-    },
-    cartItems: [
-      {
-        id: "sunglasses-1",
-        name: "Classic Sunglasses",
-        price: 850,
-        quantity: 1,
-        category: "sunglasses",
-      },
-    ],
-    additionalNotes: "Please fit with premium Bluecut anti-glare filters.",
-    status: "pending",
-    createdAt: new Date().toISOString(),
-  },
-];
-
 export async function GET(request: Request) {
   if (!verifyAdminRequest(request)) return adminUnauthorized();
   try {
@@ -70,7 +36,6 @@ export async function POST(request: Request) {
       manualValues,
       cartItems,
       additionalNotes,
-      status,
     } = body;
 
     // prescriptionFileUrl is only mandatory when prescriptionMethod is 'upload'
