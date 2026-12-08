@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/db";
 import Product from "@/models/Product";
+import { verifyAdminRequest, adminUnauthorized } from "@/lib/admin-auth";
 
 interface RouteParams {
   params: Promise<{
@@ -9,6 +10,7 @@ interface RouteParams {
 }
 
 export async function DELETE(request: Request, { params }: RouteParams) {
+  if (!verifyAdminRequest(request)) return adminUnauthorized();
   try {
     await connectToDatabase();
     

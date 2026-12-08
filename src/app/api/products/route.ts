@@ -1,28 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/db";
 import Product from "@/models/Product";
-
-// Mock fallbacks in case database is in transit state or local mode
-const fallbackProducts = [
-  {
-    id: "sunglasses-1",
-    name: "Classic Sunglasses",
-    category: "sunglasses",
-    price: 850,
-    tag: "newin",
-    image: "🕶️",
-    desc: "UV protected premium finish black aviators with durable metallic frame.",
-  },
-  {
-    id: "power-glasses-1",
-    name: "Acetate Power Frame",
-    category: "powerglasses",
-    price: 850,
-    tag: "newin",
-    image: "👓",
-    desc: "Lightweight flexible arms with custom frame structure.",
-  },
-];
+import { verifyAdminRequest, adminUnauthorized } from "@/lib/admin-auth";
 
 export async function GET() {
   try {
@@ -43,15 +22,15 @@ export async function GET() {
       lensType: p.lensType,
     }));
 
-    // Merge with defaults for seamless out-of-the-box experience
-    return NextResponse.json({ products: [...mapped, ...fallbackProducts] });
+    return NextResponse.json({ products: mapped });
   } catch (error) {
-    console.error("GET products error, returning defaults:", error);
-    return NextResponse.json({ products: fallbackProducts });
+    console.error("GET products error:", error);
+    return NextResponse.json({ error: "Unable to load products." }, { status: 500 });
   }
 }
 
 export async function POST(request: Request) {
+  if (!verifyAdminRequest(request)) return adminUnauthorized();
   try {
     await connectToDatabase();
     const body = await request.json();

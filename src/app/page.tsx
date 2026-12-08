@@ -30,9 +30,13 @@ interface OrderRecord {
   orderId: string;
   customerName: string;
   customerPhone: string;
+  customerEmail?: string;
   deliveryAddress: string;
   prescriptionMethod: "upload" | "manual" | "none";
   prescriptionFileUrl?: string;
+  prescriptionPublicId?: string;
+  prescriptionResourceType?: string;
+  prescriptionFormat?: string;
   manualValues?: {
     odSph?: string;
     odCyl?: string;
@@ -46,7 +50,7 @@ interface OrderRecord {
   };
   cartItems: OrderItem[];
   additionalNotes?: string;
-  status: "pending" | "processing" | "completed" | "cancelled";
+  status: "pending" | "confirmed" | "dispatched" | "delivered" | "cancelled" | "processing" | "completed";
   createdAt: string;
 }
 
@@ -102,25 +106,48 @@ export default function AdminDashboardPage() {
     }
   }
 
+  async function handleOrderStatusChange(orderId: string, status: "confirmed" | "dispatched" | "delivered" | "cancelled") {
+    try {
+      const response = await fetch(`/api/orders/${encodeURIComponent(orderId)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ status }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        alert(data.error || "Could not update order status.");
+        return;
+      }
+      setOrders((current) => current.map((order) => order.orderId === orderId ? { ...order, status } : order));
+    } catch (error) {
+      console.error(error);
+      alert("Network error while updating order status.");
+    }
+  }
+
   useEffect(() => {
     // Session authentication check on mount wrapped inside asynchronous block to satisfy React cascading render checks
     const checkAuthentication = async () => {
-      const auth = localStorage.getItem("noc_admin_auth");
-      if (!auth || auth !== "true") {
-        router.push("/login");
-      } else {
+      try {
+        const response = await fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store" });
+        if (!response.ok) {
+          router.replace("/login");
+          return;
+        }
         setIsAuth(true);
         await fetchOrders();
         await fetchProducts();
+      } catch {
+        router.replace("/login");
       }
     };
     checkAuthentication();
   }, [router]);
 
   const handleLogout = () => {
-    document.cookie = "noc_admin_session=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT;";
-    localStorage.removeItem("noc_admin_auth");
-    router.push("/login");
+    fetch("/api/auth/logout", { method: "POST", credentials: "same-origin" })
+      .finally(() => router.replace("/login"));
   };
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -315,9 +342,23 @@ export default function AdminDashboardPage() {
                             {new Date(order.createdAt).toLocaleString()}
                           </span>
                         </div>
-                        <span className="bg-emerald-500/15 text-emerald-500 font-bold text-[10px] uppercase px-2 py-0.5 rounded-full border border-emerald-500/20 inline-block self-start">
-                          {order.status || "pending"}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="bg-emerald-500/15 text-emerald-500 font-bold text-[10px] uppercase px-2 py-1 rounded-full border border-emerald-500/20">
+                            {order.status || "pending"}
+                          </span>
+                          <select
+                            aria-label={`Update status for ${order.orderId}`}
+                            value={["confirmed", "dispatched", "delivered", "cancelled"].includes(order.status) ? order.status : ""}
+                            onChange={(event) => handleOrderStatusChange(order.orderId, event.target.value as "confirmed" | "dispatched" | "delivered" | "cancelled")}
+                            className="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-[10px] font-bold"
+                          >
+                            <option value="" disabled>Update status</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="dispatched">Dispatched</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                          </select>
+                        </div>
                       </div>
 
                       {/* Customer metrics */}
@@ -326,6 +367,12 @@ export default function AdminDashboardPage() {
                           <User className="w-4 h-4 text-blue-500" />
                           <span><strong>Name:</strong> {order.customerName}</span>
                         </div>
+                        {order.customerEmail && (
+                          <div className="flex items-center space-x-2 text-slate-600 dark:text-slate-400">
+                            <span className="font-bold text-blue-500">@</span>
+                            <span><strong>Email:</strong> {order.customerEmail}</span>
+                          </div>
+                        )}
                         <div className="flex items-center space-x-2 text-slate-600 dark:text-slate-400">
                           <Phone className="w-4 h-4 text-emerald-500" />
                           <span><strong>Phone:</strong> {order.customerPhone}</span>
@@ -343,14 +390,24 @@ export default function AdminDashboardPage() {
                             <FileText className="w-4 h-4" />
                             <span>Prescription Upload Card</span>
                           </div>
-                          {order.prescriptionFileUrl && (
+                          {order.prescriptionPublicId && (
                             <a
-                              href={order.prescriptionFileUrl}
+                              href={`/api/orders/${encodeURIComponent(order.orderId)}/prescription`}
                               target="_blank"
                               rel="noreferrer"
                               className="text-blue-600 dark:text-blue-400 font-bold hover:underline"
                             >
-                              🔗 View Uploaded Prescription Document/Image
+                              🔒 View Private Prescription (secure 5-minute link)
+                            </a>
+                          )}
+                          {!order.prescriptionPublicId && order.prescriptionFileUrl && (
+                            <a
+                              href={order.prescriptionFileUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-amber-600 dark:text-amber-400 font-bold hover:underline"
+                            >
+                              ⚠️ View Legacy Public Prescription File
                             </a>
                           )}
                         </div>

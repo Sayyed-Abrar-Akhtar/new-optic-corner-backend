@@ -1,9 +1,20 @@
 import mongoose from "mongoose";
 import { connectToDatabase } from "../lib/db";
 import Product from "../models/Product";
-import Order from "../models/Order";
 
-const sampleProducts = [
+type SeedProduct = {
+  name: string;
+  category: "sunglasses" | "powerglasses" | "contactlens" | "bluecut";
+  price: number;
+  tag?: string;
+  image: string;
+  desc: string;
+  shape?: string;
+  duration?: string;
+  lensType?: string;
+};
+
+const sampleProducts: SeedProduct[] = [
   {
     name: "Polarized Retro Aviators",
     category: "sunglasses",
@@ -86,77 +97,16 @@ async function seed() {
     await connectToDatabase();
     console.log("Connected to database successfully!");
 
-    // Clear existing products and orders
-    console.log("Clearing existing products and orders...");
-    await Product.deleteMany({});
-    await Order.deleteMany({});
-
-    // Seed products
-    console.log(`Seeding ${sampleProducts.length} products...`);
-    const seededProducts = await Product.insertMany(sampleProducts);
-    console.log("Seeded products successfully!");
-
-    // Seed sample orders referencing the new product IDs
-    console.log("Seeding sample orders...");
-    const p1 = seededProducts[2]; // Titanium Round Frame
-    const p2 = seededProducts[6]; // CyberShield Anti-Glare
-
-    const sampleOrders = [
-      {
-        orderId: "NOC-102934",
-        customerName: "Rajesh Hamal",
-        customerPhone: "+977 9851023456",
-        deliveryAddress: "Baneshwor, Kathmandu",
-        prescriptionMethod: "manual",
-        manualValues: {
-          odSph: "-2.25",
-          odCyl: "-0.75",
-          odAxis: "170",
-          odAdd: "0",
-          osSph: "-2.50",
-          osCyl: "-0.50",
-          osAxis: "180",
-          osAdd: "0",
-          pd: "64mm",
-        },
-        cartItems: [
-          {
-            id: p1._id.toString(),
-            name: p1.name,
-            price: p1.price,
-            quantity: 1,
-            category: p1.category,
-            image: p1.image,
-          },
-        ],
-        additionalNotes: "Make sure the anti-scratch coating is premium.",
-        status: "pending",
+    // Upsert demo catalogue items without deleting live products or customer orders.
+    console.log(`Upserting ${sampleProducts.length} sample products...`);
+    await Product.bulkWrite(sampleProducts.map((product) => ({
+      updateOne: {
+        filter: { name: product.name, category: product.category },
+        update: { $setOnInsert: product },
+        upsert: true,
       },
-      {
-        orderId: "NOC-493820",
-        customerName: "Sita Kumari",
-        customerPhone: "+977 9841987654",
-        deliveryAddress: "Patan, Lalitpur",
-        prescriptionMethod: "upload",
-        prescriptionFileUrl: "https://res.cloudinary.com/new-optic-corner-abdul/image/upload/v1700000000/prescriptions/sample-rx.jpg",
-        cartItems: [
-          {
-            id: p2._id.toString(),
-            name: p2.name,
-            price: p2.price,
-            quantity: 1,
-            category: p2.category,
-            image: p2.image,
-          },
-        ],
-        additionalNotes: "Deliver after 5 PM if possible.",
-        status: "processing",
-      },
-    ];
-
-    await Order.insertMany(sampleOrders);
-    console.log("Seeded orders successfully!");
-
+    })));
+    console.log("Sample catalogue upsert completed.");
     console.log("Seeding process completed successfully!");
   } catch (error) {
     console.error("Error running seed script:", error);

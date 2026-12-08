@@ -4,9 +4,13 @@ export interface IOrder extends Document {
   orderId: string;
   customerName: string;
   customerPhone: string;
+  customerEmail?: string;
   deliveryAddress: string;
   prescriptionMethod: "upload" | "manual" | "none";
   prescriptionFileUrl?: string;
+  prescriptionPublicId?: string;
+  prescriptionResourceType?: string;
+  prescriptionFormat?: string;
   manualValues?: {
     odSph?: string;
     odCyl?: string;
@@ -27,7 +31,7 @@ export interface IOrder extends Document {
     image?: string;
   }>;
   additionalNotes?: string;
-  status: "pending" | "processing" | "completed" | "cancelled";
+  status: "pending" | "confirmed" | "dispatched" | "delivered" | "cancelled" | "processing" | "completed";
   createdAt: Date;
   updatedAt: Date;
 }
@@ -37,6 +41,7 @@ const OrderSchema: Schema<IOrder> = new Schema(
     orderId: { type: String, required: true, unique: true },
     customerName: { type: String, required: true },
     customerPhone: { type: String, required: true },
+    customerEmail: { type: String },
     deliveryAddress: { type: String, required: true },
     prescriptionMethod: {
       type: String,
@@ -44,6 +49,9 @@ const OrderSchema: Schema<IOrder> = new Schema(
       enum: ["upload", "manual", "none"],
     },
     prescriptionFileUrl: { type: String },
+    prescriptionPublicId: { type: String },
+    prescriptionResourceType: { type: String, enum: ["image", "raw", "video"] },
+    prescriptionFormat: { type: String },
     manualValues: {
       odSph: { type: String },
       odCyl: { type: String },
@@ -69,7 +77,7 @@ const OrderSchema: Schema<IOrder> = new Schema(
     status: {
       type: String,
       required: true,
-      enum: ["pending", "processing", "completed", "cancelled"],
+      enum: ["pending", "confirmed", "dispatched", "delivered", "cancelled", "processing", "completed"],
       default: "pending",
     },
   },

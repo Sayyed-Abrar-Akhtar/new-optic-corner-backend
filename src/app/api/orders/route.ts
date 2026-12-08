@@ -1,65 +1,24 @@
 import { NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/db";
 import Order from "@/models/Order";
+import { verifyAdminRequest, adminUnauthorized } from "@/lib/admin-auth";
 
-// Elegant mock fallback logs
-const fallbackOrders = [
-  {
-    orderId: "NOC-842918",
-    customerName: "Ram Bahadur",
-    customerPhone: "+977 9849146927",
-    deliveryAddress: "New Road, Kathmandu",
-    prescriptionMethod: "manual",
-    manualValues: {
-      odSph: "-1.50",
-      odCyl: "-0.50",
-      odAxis: "180",
-      odAdd: "0",
-      osSph: "-1.75",
-      osCyl: "0.00",
-      osAxis: "0",
-      osAdd: "0",
-      pd: "63mm",
-    },
-    cartItems: [
-      {
-        id: "sunglasses-1",
-        name: "Classic Sunglasses",
-        price: 850,
-        quantity: 1,
-        category: "sunglasses",
-      },
-    ],
-    additionalNotes: "Please fit with premium Bluecut anti-glare filters.",
-    status: "pending",
-    createdAt: new Date().toISOString(),
-  },
-];
-
-export async function GET() {
+export async function GET(request: Request) {
+  if (!verifyAdminRequest(request)) return adminUnauthorized();
   try {
     await connectToDatabase();
-    const dbOrders = await Order.find({}).sort({ createdAt: -1 });
-
-    const mapped = dbOrders.map((o) => ({
-      id: o._id.toString(),
-      orderId: o.orderId,
-      customerName: o.customerName,
-      customerPhone: o.customerPhone,
-      deliveryAddress: o.deliveryAddress,
-      prescriptionMethod: o.prescriptionMethod,
-      prescriptionFileUrl: o.prescriptionFileUrl,
-      manualValues: o.manualValues,
-      cartItems: o.cartItems,
-      additionalNotes: o.additionalNotes,
-      status: o.status,
-      createdAt: o.createdAt.toISOString(),
-    }));
-
-    return NextResponse.json({ orders: [...mapped, ...fallbackOrders] });
+    const orders = await Order.find({}).sort({ createdAt: -1 }).lean();
+    return NextResponse.json({ orders: orders.map((order) => ({
+      ...order,
+      id: String(order._id),
+      _id: undefined,
+      __v: undefined,
+      createdAt: order.createdAt?.toISOString(),
+      updatedAt: order.updatedAt?.toISOString(),
+    })) });
   } catch (error) {
-    console.error("GET orders error, returning defaults:", error);
-    return NextResponse.json({ orders: fallbackOrders });
+    console.error("GET orders error:", error);
+    return NextResponse.json({ error: "Unable to load orders." }, { status: 500 });
   }
 }
 
@@ -77,7 +36,6 @@ export async function POST(request: Request) {
       manualValues,
       cartItems,
       additionalNotes,
-      status,
     } = body;
 
     // prescriptionFileUrl is only mandatory when prescriptionMethod is 'upload'
@@ -115,7 +73,7 @@ export async function POST(request: Request) {
       manualValues,
       cartItems,
       additionalNotes,
-      status: status || "pending",
+      status: "pending",
     });
 
     return NextResponse.json({
