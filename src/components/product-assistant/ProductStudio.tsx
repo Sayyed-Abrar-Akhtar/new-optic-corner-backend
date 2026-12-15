@@ -27,7 +27,7 @@ export default function ProductStudio({ products, onSaved }: { products: Product
   const [modelStatus, setModelStatus] = useState("Local SEO assistant ready");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState(false);\n  const [uploadingImage, setUploadingImage] = useState(false);
 
   const imageMatches = useMemo(() => draft ? products.filter((p) => p.category === draft.category && p.image && /^https?:/i.test(p.image)).slice(0, 4) : [], [products, draft]);
 
@@ -66,10 +66,22 @@ export default function ProductStudio({ products, onSaved }: { products: Product
   async function improveExisting() {
     const product = products.find((item) => item.id === selectedId);
     if (!product) return;
-    const category = (["sunglasses", "powerglasses", "bluecut", "contactlens"].includes(product.category) ? product.category : detectCategory(product.name)) as ProductCategory;
+    const category = (["sunglasses", "powerglasses", "bluecut", "contactlens"] as string[]).includes(product.category || "") ? product.category as ProductCategory : detectCategory(product.name);
     const existingText = [product.name, product.desc || "", `NPR ${product.price}`].join(". ");
     await prepareDraft(existingText, category);
     setMessages((current) => [...current, { role: "assistant", text: `I used “${product.name}” as the source. This creates a proposed revision; the existing listing will not be overwritten.` }]);
+  }
+
+  async function uploadDraftImage(file: File) {
+    setUploadingImage(true); setError("");
+    try {
+      const form = new FormData(); form.append("file", file);
+      const response = await fetch("/api/upload", { method: "POST", body: form, credentials: "same-origin" });
+      const data = await response.json();
+      if (!response.ok || !data.url) throw new Error(data.error || "Image upload failed.");
+      setDraft((current) => current ? { ...current, image: data.url } : current);
+    } catch (e) { setError(e instanceof Error ? e.message : "Image upload failed."); }
+    finally { setUploadingImage(false); }
   }
 
   async function saveDraft() {
@@ -138,14 +150,14 @@ export default function ProductStudio({ products, onSaved }: { products: Product
             <div><label className="mb-1 block text-xs font-bold text-slate-500">Product title</label><input className={inputClass} value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })}/></div>
             <div className="grid grid-cols-2 gap-3"><div><label className="mb-1 block text-xs font-bold text-slate-500">Category</label><input className={inputClass} value={draft.category} readOnly/></div><div><label className="mb-1 block text-xs font-bold text-slate-500">Price (NPR)</label><input className={inputClass} type="number" value={draft.price ?? ""} onChange={(e) => setDraft({ ...draft, price: e.target.value ? Number(e.target.value) : undefined })}/></div></div>
             {imageMatches.length > 0 && <div><label className="mb-1 block text-xs font-bold text-slate-500">Matching images already in catalogue</label><div className="flex flex-wrap gap-2">{imageMatches.map((item) => <button key={item.id} type="button" onClick={() => setDraft({ ...draft, image: item.image })} className={draft.image === item.image ? "rounded-lg border-2 border-blue-500 p-1" : "rounded-lg border border-slate-200 p-1"}><img src={item.image} alt={item.name} className="h-16 w-20 rounded object-cover"/><span className="block max-w-20 truncate text-[10px]">{item.name}</span></button>)}</div></div>}
-            <div><label className="mb-1 block text-xs font-bold text-slate-500">Product description</label><textarea className={inputClass + " min-h-28"} value={draft.desc} onChange={(e) => setDraft({ ...draft, desc: e.target.value })}/></div>
+            <div><label className="mb-1 block text-xs font-bold text-slate-500">Product image</label><input type="file" accept="image/*" disabled={uploadingImage} onChange={(event) => { const file = event.target.files?.[0]; if (file) void uploadDraftImage(file); }} className="w-full rounded-xl border border-slate-200 p-2 text-xs"/>{uploadingImage && <p className="mt-1 text-xs text-blue-600">Uploading image…</p>}{draft.image && /^https?:/i.test(draft.image) && <img src={draft.image} alt={draft.name} className="mt-2 h-32 w-40 rounded-xl object-cover"/>}</div>\n            <div><label className="mb-1 block text-xs font-bold text-slate-500">Product description</label><textarea className={inputClass + " min-h-28"} value={draft.desc} onChange={(e) => setDraft({ ...draft, desc: e.target.value })}/></div>
             <div><label className="mb-1 block text-xs font-bold text-slate-500">SEO title</label><input className={inputClass} value={draft.seo.title} onChange={(e) => setDraft({ ...draft, seo: { ...draft.seo, title: e.target.value } })}/></div>
             <div><label className="mb-1 block text-xs font-bold text-slate-500">Meta description</label><textarea className={inputClass} value={draft.seo.metaDescription} onChange={(e) => setDraft({ ...draft, seo: { ...draft.seo, metaDescription: e.target.value } })}/></div>
             <div><label className="mb-1 block text-xs font-bold text-slate-500">Keywords</label><p className="rounded-lg bg-slate-50 p-3 text-xs text-slate-600">{[draft.seo.primaryKeyword, ...draft.seo.secondaryKeywords].join(" · ")}</p></div>
             <div><label className="mb-1 block text-xs font-bold text-slate-500">FAQs</label><div className="space-y-2">{draft.faqs.map((faq, index) => <div key={index} className="rounded-lg bg-slate-50 p-3 text-sm"><b>{faq.question}</b><p className="mt-1 text-xs text-slate-600">{faq.answer}</p><span className={faq.verified ? "text-emerald-700" : "text-amber-700"}>{faq.verified ? "Verified" : "Needs product confirmation"}</span></div>)}</div></div>
             {draft.missingInformation.length > 0 && <div className="rounded-xl bg-amber-50 p-3 text-xs text-amber-800"><b>Still needs confirmation:</b> {draft.missingInformation.join(", ")}</div>}
             <button disabled={busy || saved} onClick={saveDraft} className="w-full rounded-xl bg-emerald-600 px-4 py-3 font-bold text-white disabled:opacity-50">{saved ? <><CheckCircle2 className="mr-2 inline h-4 w-4"/>Draft saved</> : "Save as unpublished product draft"}</button>
-            {savedDraftId && <button disabled={busy || !draft.price || draft.price <= 0} onClick={async () => { setBusy(true); try { const response = await fetch(`/api/products/${savedDraftId}/publish`, { method: "POST", credentials: "same-origin" }); const data = await response.json(); if (!response.ok) throw new Error(data.error || "Publish failed"); setModelStatus("Product published"); onSaved(); } catch (e) { setError(e instanceof Error ? e.message : "Publish failed"); } finally { setBusy(false); } }} className="w-full rounded-xl border border-emerald-600 px-4 py-3 font-bold text-emerald-700 disabled:opacity-50">Approve and publish product</button>}
+            {savedDraftId && <button disabled={busy || !draft.price || draft.price <= 0 || !draft.image || !/^https?:/i.test(draft.image)} onClick={async () => { setBusy(true); try { const response = await fetch(`/api/products/${savedDraftId}/publish`, { method: "POST", credentials: "same-origin" }); const data = await response.json(); if (!response.ok) throw new Error(data.error || "Publish failed"); setModelStatus("Product published"); onSaved(); } catch (e) { setError(e instanceof Error ? e.message : "Publish failed"); } finally { setBusy(false); } }} className="w-full rounded-xl border border-emerald-600 px-4 py-3 font-bold text-emerald-700 disabled:opacity-50">Approve and publish product</button>}
           </>}
         </div>
       </div>
