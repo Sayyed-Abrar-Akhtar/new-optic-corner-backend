@@ -26,6 +26,8 @@ export default function ProductStudio({ products, onSaved }: { products: Product
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
 
+  const imageMatches = useMemo(() => draft ? products.filter((p) => p.category === draft.category && p.image && /^https?:\\/\\//i.test(p.image)).slice(0, 4) : [], [products, draft]);
+
   const matches = useMemo(() => {
     const q = input.toLowerCase().trim();
     return products.filter((p) => !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)).slice(0, 8);
@@ -107,7 +109,7 @@ export default function ProductStudio({ products, onSaved }: { products: Product
           {mode === "new" && <>
             <p className="text-xs font-bold uppercase tracking-wide text-slate-500">Product type</p>
             <div className="grid grid-cols-2 gap-2">
-              {([["sunglasses","Sunglasses"],["powerglasses","Power glasses"],["bluecut","Blue-cut glasses"],["contactlens","Contact lenses"]] as [ProductCategory,string][]).map(([value,label]) => <button key={value} className={buttonClass} onClick={() => setSelectedCategory(value)}>{label}{selectedCategory === value ? " ✓" : ""}</button>)}
+              {([["sunglasses","Sunglasses"],["powerglasses","Power glasses"],["bluecut","Blue-cut glasses"],["contactlens","Contact lenses"]] as [ProductCategory,string][]).map(([value,label]) => <button key={value} className={selectedCategory === value ? "rounded-xl border-2 border-blue-500 bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700" : buttonClass} onClick={() => setSelectedCategory(value)}>{label}{selectedCategory === value ? " ✓" : ""}</button>)}
             </div>
             <textarea className={inputClass + " min-h-28"} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Describe it naturally: Men's black rectangular blue-cut frame, lightweight, NPR 1500…"/>
             <button disabled={busy || !input.trim()} onClick={() => prepareDraft(input, selectedCategory || undefined)} className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 font-bold text-white disabled:opacity-50"><Sparkles className="h-4 w-4"/>Generate product draft</button>
@@ -131,6 +133,7 @@ export default function ProductStudio({ products, onSaved }: { products: Product
           {!draft ? <div className="flex min-h-64 flex-col items-center justify-center text-center text-slate-400"><Sparkles className="mb-3 h-8 w-8"/><p className="font-semibold">Your product preview will appear here</p><p className="mt-1 text-xs">Choose New or Existing product to begin.</p></div> : <>
             <div><label className="mb-1 block text-xs font-bold text-slate-500">Product title</label><input className={inputClass} value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })}/></div>
             <div className="grid grid-cols-2 gap-3"><div><label className="mb-1 block text-xs font-bold text-slate-500">Category</label><input className={inputClass} value={draft.category} readOnly/></div><div><label className="mb-1 block text-xs font-bold text-slate-500">Price (NPR)</label><input className={inputClass} type="number" value={draft.price ?? ""} onChange={(e) => setDraft({ ...draft, price: e.target.value ? Number(e.target.value) : undefined })}/></div></div>
+            {imageMatches.length > 0 && <div><label className="mb-1 block text-xs font-bold text-slate-500">Matching images already in catalogue</label><div className="flex flex-wrap gap-2">{imageMatches.map((item) => <button key={item.id} type="button" onClick={() => setDraft({ ...draft, image: item.image })} className={draft.image === item.image ? "rounded-lg border-2 border-blue-500 p-1" : "rounded-lg border border-slate-200 p-1"}><img src={item.image} alt={item.name} className="h-16 w-20 rounded object-cover"/><span className="block max-w-20 truncate text-[10px]">{item.name}</span></button>)}</div></div>}
             <div><label className="mb-1 block text-xs font-bold text-slate-500">Product description</label><textarea className={inputClass + " min-h-28"} value={draft.desc} onChange={(e) => setDraft({ ...draft, desc: e.target.value })}/></div>
             <div><label className="mb-1 block text-xs font-bold text-slate-500">SEO title</label><input className={inputClass} value={draft.seo.title} onChange={(e) => setDraft({ ...draft, seo: { ...draft.seo, title: e.target.value } })}/></div>
             <div><label className="mb-1 block text-xs font-bold text-slate-500">Meta description</label><textarea className={inputClass} value={draft.seo.metaDescription} onChange={(e) => setDraft({ ...draft, seo: { ...draft.seo, metaDescription: e.target.value } })}/></div>
