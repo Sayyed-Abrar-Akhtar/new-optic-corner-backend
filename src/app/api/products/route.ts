@@ -3,10 +3,20 @@ import { connectToDatabase } from "@/lib/db";
 import Product from "@/models/Product";
 import { verifyAdminRequest, adminUnauthorized } from "@/lib/admin-auth";
 
-export async function GET() {
+const CATEGORIES = ["sunglasses", "powerglasses", "contactlens", "bluecut"] as const;
+
+export async function GET(request: Request) {
   try {
+    const { searchParams } = new URL(request.url);
+    const category = searchParams.get("category");
+
+    if (category && !CATEGORIES.includes(category as typeof CATEGORIES[number])) {
+      return NextResponse.json({ error: "Invalid product category." }, { status: 400 });
+    }
+
     await connectToDatabase();
-    const dbProducts = await Product.find({}).sort({ createdAt: -1 });
+    const filter = category ? { category } : {};
+    const dbProducts = await Product.find(filter).sort({ createdAt: -1 }).lean();
 
     // Map Mongoose documents to standard serializable objects
     const mapped = dbProducts.map((p) => ({
@@ -22,7 +32,10 @@ export async function GET() {
       lensType: p.lensType,
     }));
 
-    return NextResponse.json({ products: mapped });
+    return NextResponse.json(
+      { products: mapped },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   } catch (error) {
     console.error("GET products error:", error);
     return NextResponse.json({ error: "Unable to load products." }, { status: 500 });
