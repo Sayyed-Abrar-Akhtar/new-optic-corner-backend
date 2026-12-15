@@ -266,12 +266,12 @@ export default function AdminDashboardPage() {
   return (
     <div className="noc-page min-h-screen flex flex-col">
       {/* Dashboard Top bar */}
-      <header className="bg-slate-900 text-white py-4 px-6 border-b border-slate-800 flex justify-between items-center shadow-md">
+      <header className="bg-[var(--noc-brand)] text-white py-4 px-6 border-b border-[var(--noc-border)] flex justify-between items-center shadow-md">
         <div className="flex items-center space-x-2">
           <span className="text-2xl select-none">🛡️</span>
           <div>
             <h1 className="font-extrabold text-lg tracking-tight">NEW OPTIC CORNER</h1>
-            <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Admin Control Desk</p>
+            <p className="text-[10px] text-[var(--noc-muted)] font-bold uppercase tracking-widest">Admin Control Desk</p>
           </div>
         </div>
         <button
@@ -293,8 +293,8 @@ export default function AdminDashboardPage() {
             onClick={() => setActiveTab("orders")}
             className={`w-full text-left p-4 rounded-2xl border flex items-center space-x-3 transition-all cursor-pointer ${
               activeTab === "orders"
-                ? "border-blue-600 bg-blue-50/40 text-blue-700 dark:bg-blue-950/20 dark:text-blue-400 dark:border-blue-400 font-bold"
-                : "border-gray-200/50 bg-white hover:bg-slate-100 dark:border-slate-850 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-sm"
+                ? "border-blue-600 bg-blue-50/40 text-blue-700    font-bold"
+                : "border-[var(--noc-border)]/50 bg-[var(--noc-surface)] hover:bg-[var(--noc-surface-muted)]   text-[var(--noc-ink-soft)]  text-sm"
             }`}
           >
             <FolderOpen className="w-5 h-5 shrink-0" />
@@ -306,8 +306,8 @@ export default function AdminDashboardPage() {
             onClick={() => setActiveTab("studio")}
             className={`w-full text-left p-4 rounded-2xl border flex items-center space-x-3 transition-all cursor-pointer ${
               activeTab === "studio"
-                ? "border-blue-600 bg-blue-50/40 text-blue-700 dark:bg-blue-950/20 dark:text-blue-400 dark:border-blue-400 font-bold"
-                : "border-gray-200/50 bg-white hover:bg-slate-100 dark:border-slate-850 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-sm"
+                ? "border-blue-600 bg-blue-50/40 text-blue-700    font-bold"
+                : "border-[var(--noc-border)]/50 bg-[var(--noc-surface)] hover:bg-[var(--noc-surface-muted)]   text-[var(--noc-ink-soft)]  text-sm"
             }`}
           >
             <span className="text-xl">✦</span>
@@ -319,8 +319,8 @@ export default function AdminDashboardPage() {
             onClick={() => setActiveTab("products")}
             className={`w-full text-left p-4 rounded-2xl border flex items-center space-x-3 transition-all cursor-pointer ${
               activeTab === "products"
-                ? "border-blue-600 bg-blue-50/40 text-blue-700 dark:bg-blue-950/20 dark:text-blue-400 dark:border-blue-400 font-bold"
-                : "border-gray-200/50 bg-white hover:bg-slate-100 dark:border-slate-850 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-sm"
+                ? "border-blue-600 bg-blue-50/40 text-blue-700    font-bold"
+                : "border-[var(--noc-border)]/50 bg-[var(--noc-surface)] hover:bg-[var(--noc-surface-muted)]   text-[var(--noc-ink-soft)]  text-sm"
             }`}
           >
             <ShoppingBag className="w-5 h-5 shrink-0" />
@@ -337,24 +337,24 @@ export default function AdminDashboardPage() {
             <div className="space-y-6">
               <h2 className="text-2xl font-black">Customer Prescription & Order Logs</h2>
               {orders.length === 0 ? (
-                <div className="bg-white dark:bg-slate-900 p-12 text-center rounded-3xl border border-gray-150 dark:border-slate-850 space-y-3">
+                <div className="bg-[var(--noc-surface)]  p-12 text-center rounded-3xl border border-gray-150  space-y-3">
                   <span className="text-4xl select-none">📋</span>
                   <h3 className="font-bold text-lg">No Orders Registered</h3>
-                  <p className="text-xs text-slate-400">Submitted prescriptions and custom orders will appear here automatically.</p>
+                  <p className="text-xs text-[var(--noc-muted)]">Submitted prescriptions and custom orders will appear here automatically.</p>
                 </div>
               ) : (
                 <div className="space-y-4">
                   {orders.map((order, idx) => (
                     <div
                       key={order.orderId || idx}
-                      className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-100 dark:border-slate-800 space-y-4 shadow-sm"
+                      className="bg-[var(--noc-surface)]  p-6 rounded-2xl border border-[var(--noc-border)]  space-y-4 shadow-sm"
                     >
-                      <div className="flex flex-col sm:flex-row justify-between border-b border-gray-100 dark:border-slate-850 pb-3 gap-2">
+                      <div className="flex flex-col sm:flex-row justify-between border-b border-[var(--noc-border)]  pb-3 gap-2">
                         <div className="space-y-1">
                           <span className="bg-blue-600/10 text-blue-600 font-black text-xs px-2.5 py-1 rounded-md">
                             Ref: {order.orderId}
                           </span>
-                          <span className="text-slate-400 text-xs ml-2">
+                          <span className="text-[var(--noc-muted)] text-xs ml-2">
                             {new Date(order.createdAt).toLocaleString()}
                           </span>
                         </div>
@@ -366,7 +366,7 @@ export default function AdminDashboardPage() {
                             aria-label={`Update status for ${order.orderId}`}
                             value={["confirmed", "dispatched", "delivered", "cancelled"].includes(order.status) ? order.status : ""}
                             onChange={(event) => handleOrderStatusChange(order.orderId, event.target.value as "confirmed" | "dispatched" | "delivered" | "cancelled")}
-                            className="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-[10px] font-bold"
+                            className="bg-[var(--noc-surface-muted)]  border border-[var(--noc-border)]  rounded-lg px-2 py-1 text-[10px] font-bold"
                           >
                             <option value="" disabled>Update status</option>
                             <option value="confirmed">Confirmed</option>
@@ -379,21 +379,21 @@ export default function AdminDashboardPage() {
 
                       {/* Customer metrics */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-                        <div className="flex items-center space-x-2 text-slate-600 dark:text-slate-400">
+                        <div className="flex items-center space-x-2 text-[var(--noc-ink-soft)] ">
                           <User className="w-4 h-4 text-blue-500" />
                           <span><strong>Name:</strong> {order.customerName}</span>
                         </div>
                         {order.customerEmail && (
-                          <div className="flex items-center space-x-2 text-slate-600 dark:text-slate-400">
+                          <div className="flex items-center space-x-2 text-[var(--noc-ink-soft)] ">
                             <span className="font-bold text-blue-500">@</span>
                             <span><strong>Email:</strong> {order.customerEmail}</span>
                           </div>
                         )}
-                        <div className="flex items-center space-x-2 text-slate-600 dark:text-slate-400">
+                        <div className="flex items-center space-x-2 text-[var(--noc-ink-soft)] ">
                           <Phone className="w-4 h-4 text-emerald-500" />
                           <span><strong>Phone:</strong> {order.customerPhone}</span>
                         </div>
-                        <div className="flex items-center space-x-2 text-slate-600 dark:text-slate-400">
+                        <div className="flex items-center space-x-2 text-[var(--noc-ink-soft)] ">
                           <MapPin className="w-4 h-4 text-red-500" />
                           <span><strong>Address:</strong> {order.deliveryAddress}</span>
                         </div>
@@ -401,8 +401,8 @@ export default function AdminDashboardPage() {
 
                       {/* Custom prescription coordinates */}
                       {order.prescriptionMethod === "upload" && (
-                        <div className="bg-blue-50/20 border border-blue-100 dark:border-slate-800 p-4 rounded-xl space-y-2 text-xs">
-                          <div className="flex items-center space-x-1.5 font-bold text-blue-700 dark:text-blue-400">
+                        <div className="bg-blue-50/20 border border-blue-100  p-4 rounded-xl space-y-2 text-xs">
+                          <div className="flex items-center space-x-1.5 font-bold text-blue-700 ">
                             <FileText className="w-4 h-4" />
                             <span>Prescription Upload Card</span>
                           </div>
@@ -411,7 +411,7 @@ export default function AdminDashboardPage() {
                               href={`/api/orders/${encodeURIComponent(order.orderId)}/prescription`}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-blue-600 dark:text-blue-400 font-bold hover:underline"
+                              className="text-blue-600  font-bold hover:underline"
                             >
                               🔒 View Private Prescription (secure 5-minute link)
                             </a>
@@ -421,7 +421,7 @@ export default function AdminDashboardPage() {
                               href={order.prescriptionFileUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-amber-600 dark:text-amber-400 font-bold hover:underline"
+                              className="text-amber-600  font-bold hover:underline"
                             >
                               ⚠️ View Legacy Public Prescription File
                             </a>
@@ -430,8 +430,8 @@ export default function AdminDashboardPage() {
                       )}
 
                       {order.prescriptionMethod === "manual" && order.manualValues && (
-                        <div className="bg-slate-50 dark:bg-slate-850 p-4 rounded-xl space-y-2 text-xs">
-                          <div className="font-bold border-b border-gray-150 dark:border-slate-700 pb-1 text-slate-700 dark:text-slate-300">
+                        <div className="bg-[var(--noc-surface-muted)]  p-4 rounded-xl space-y-2 text-xs">
+                          <div className="font-bold border-b border-gray-150  pb-1 text-[var(--noc-ink)] ">
                             Manual Prescription Form Coordinates:
                           </div>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -444,14 +444,14 @@ export default function AdminDashboardPage() {
                               <p>SPH: {order.manualValues.osSph || "0.00"} | CYL: {order.manualValues.osCyl || "0.00"} | AXIS: {order.manualValues.osAxis || "0"} | ADD: {order.manualValues.osAdd || "0"}</p>
                             </div>
                           </div>
-                          <p className="pt-2 text-[10px] font-bold text-slate-400 uppercase">PD: {order.manualValues.pd || "N/A"}</p>
+                          <p className="pt-2 text-[10px] font-bold text-[var(--noc-muted)] uppercase">PD: {order.manualValues.pd || "N/A"}</p>
                         </div>
                       )}
 
                       {/* Items List ordered */}
                       <div className="text-xs space-y-2">
-                        <p className="font-bold text-slate-600 dark:text-slate-400">Cart items:</p>
-                        <ul className="list-disc pl-5 space-y-1 text-slate-500">
+                        <p className="font-bold text-[var(--noc-ink-soft)] ">Cart items:</p>
+                        <ul className="list-disc pl-5 space-y-1 text-[var(--noc-muted)]">
                           {order.cartItems.map((item, itemIdx) => (
                             <li key={itemIdx}>
                               {item.name} (x{item.quantity}) - रु {item.price.toLocaleString()}
@@ -461,7 +461,7 @@ export default function AdminDashboardPage() {
                       </div>
 
                       {order.additionalNotes && (
-                        <div className="text-xs text-slate-500 bg-slate-50 dark:bg-slate-850 p-3 rounded-xl">
+                        <div className="text-xs text-[var(--noc-muted)] bg-[var(--noc-surface-muted)]  p-3 rounded-xl">
                           <strong>Notes:</strong> {order.additionalNotes}
                         </div>
                       )}
@@ -478,8 +478,8 @@ export default function AdminDashboardPage() {
               <h2 className="text-2xl font-black">Frames & Products Inventory</h2>
 
               {/* Creator Form panel */}
-              <div className="bg-white dark:bg-slate-900 border border-gray-150 dark:border-slate-800 p-6 sm:p-8 rounded-3xl shadow-sm space-y-6">
-                <h3 className="font-bold text-lg flex items-center space-x-1.5 border-b border-gray-50 dark:border-slate-850 pb-3">
+              <div className="bg-[var(--noc-surface)]  border border-gray-150  p-6 sm:p-8 rounded-3xl shadow-sm space-y-6">
+                <h3 className="font-bold text-lg flex items-center space-x-1.5 border-b border-[var(--noc-border)]  pb-3">
                   <Plus className="w-5 h-5 text-blue-600" />
                   <span>Register Brand New Frame Model</span>
                 </h3>
@@ -487,36 +487,36 @@ export default function AdminDashboardPage() {
                 <form onSubmit={handleProductSubmit} className="space-y-4 text-xs">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-slate-500 font-bold mb-1.5 uppercase">Frame Name *</label>
+                      <label className="block text-[var(--noc-muted)] font-bold mb-1.5 uppercase">Frame Name *</label>
                       <input
                         type="text"
                         required
                         placeholder="e.g. Retro Clubmaster Acetate"
                         value={newProduct.name}
                         onChange={(e) => setNewProduct({ ...newProduct, name: e.target.value })}
-                        className="w-full bg-slate-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-850 rounded-xl px-4 py-2.5 text-sm"
+                        className="w-full bg-[var(--noc-surface-muted)]  border border-[var(--noc-border)]  rounded-xl px-4 py-2.5 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-slate-500 font-bold mb-1.5 uppercase">Price in NPR (रु) *</label>
+                      <label className="block text-[var(--noc-muted)] font-bold mb-1.5 uppercase">Price in NPR (रु) *</label>
                       <input
                         type="number"
                         required
                         placeholder="e.g. 1250"
                         value={newProduct.price}
                         onChange={(e) => setNewProduct({ ...newProduct, price: e.target.value })}
-                        className="w-full bg-slate-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-850 rounded-xl px-4 py-2.5 text-sm"
+                        className="w-full bg-[var(--noc-surface-muted)]  border border-[var(--noc-border)]  rounded-xl px-4 py-2.5 text-sm"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label className="block text-slate-500 font-bold mb-1.5 uppercase">Category *</label>
+                      <label className="block text-[var(--noc-muted)] font-bold mb-1.5 uppercase">Category *</label>
                       <select
                         value={newProduct.category}
                         onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value })}
-                        className="w-full bg-slate-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-850 rounded-xl px-4 py-2.5 text-sm"
+                        className="w-full bg-[var(--noc-surface-muted)]  border border-[var(--noc-border)]  rounded-xl px-4 py-2.5 text-sm"
                       >
                         <option value="sunglasses">Sunglasses</option>
                         <option value="powerglasses">Power Glasses</option>
@@ -525,21 +525,21 @@ export default function AdminDashboardPage() {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-slate-500 font-bold mb-1.5 uppercase">Frame Shape (Optional)</label>
+                      <label className="block text-[var(--noc-muted)] font-bold mb-1.5 uppercase">Frame Shape (Optional)</label>
                       <input
                         type="text"
                         placeholder="e.g. Cat Eye"
                         value={newProduct.shape}
                         onChange={(e) => setNewProduct({ ...newProduct, shape: e.target.value })}
-                        className="w-full bg-slate-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-850 rounded-xl px-4 py-2.5 text-sm"
+                        className="w-full bg-[var(--noc-surface-muted)]  border border-[var(--noc-border)]  rounded-xl px-4 py-2.5 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-slate-500 font-bold mb-1.5 uppercase">Tag label</label>
+                      <label className="block text-[var(--noc-muted)] font-bold mb-1.5 uppercase">Tag label</label>
                       <select
                         value={newProduct.tag}
                         onChange={(e) => setNewProduct({ ...newProduct, tag: e.target.value })}
-                        className="w-full bg-slate-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-850 rounded-xl px-4 py-2.5 text-sm"
+                        className="w-full bg-[var(--noc-surface-muted)]  border border-[var(--noc-border)]  rounded-xl px-4 py-2.5 text-sm"
                       >
                         <option value="newin">New In</option>
                         <option value="hot">Hot Deal</option>
@@ -551,42 +551,42 @@ export default function AdminDashboardPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-slate-500 font-bold mb-1.5 uppercase">Lens Type (Sunglasses)</label>
+                      <label className="block text-[var(--noc-muted)] font-bold mb-1.5 uppercase">Lens Type (Sunglasses)</label>
                       <input
                         type="text"
                         placeholder="e.g. UV400 Polarized"
                         value={newProduct.lensType}
                         onChange={(e) => setNewProduct({ ...newProduct, lensType: e.target.value })}
-                        className="w-full bg-slate-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-850 rounded-xl px-4 py-2.5 text-sm"
+                        className="w-full bg-[var(--noc-surface-muted)]  border border-[var(--noc-border)]  rounded-xl px-4 py-2.5 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-slate-500 font-bold mb-1.5 uppercase">Disposable Span (Contact Lens)</label>
+                      <label className="block text-[var(--noc-muted)] font-bold mb-1.5 uppercase">Disposable Span (Contact Lens)</label>
                       <input
                         type="text"
                         placeholder="e.g. Monthly Disposable"
                         value={newProduct.duration}
                         onChange={(e) => setNewProduct({ ...newProduct, duration: e.target.value })}
-                        className="w-full bg-slate-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-850 rounded-xl px-4 py-2.5 text-sm"
+                        className="w-full bg-[var(--noc-surface-muted)]  border border-[var(--noc-border)]  rounded-xl px-4 py-2.5 text-sm"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-slate-500 font-bold mb-1.5 uppercase">Description *</label>
+                    <label className="block text-[var(--noc-muted)] font-bold mb-1.5 uppercase">Description *</label>
                     <textarea
                       required
                       placeholder="Write frame specs, arms flexible, materials, UV protection degrees..."
                       rows={3}
                       value={newProduct.desc}
                       onChange={(e) => setNewProduct({ ...newProduct, desc: e.target.value })}
-                      className="w-full bg-slate-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-850 rounded-xl px-4 py-2.5 text-sm"
+                      className="w-full bg-[var(--noc-surface-muted)]  border border-[var(--noc-border)]  rounded-xl px-4 py-2.5 text-sm"
                     />
                   </div>
 
                   {/* Cloudinary Image Picker */}
-                  <div className="border border-slate-200 dark:border-slate-800 p-4 rounded-2xl bg-slate-50/40 dark:bg-slate-900/30 space-y-3">
-                    <label className="block text-slate-500 font-bold uppercase tracking-wider text-[10px]">Cloudinary Image Hosting Integration</label>
+                  <div className="border border-[var(--noc-border)]  p-4 rounded-2xl bg-[var(--noc-surface-muted)]/40  space-y-3">
+                    <label className="block text-[var(--noc-muted)] font-bold uppercase tracking-wider text-[10px]">Cloudinary Image Hosting Integration</label>
                     <div className="flex flex-col sm:flex-row gap-4 items-center">
                       <div className="grow w-full">
                         <input
@@ -626,26 +626,26 @@ export default function AdminDashboardPage() {
 
               {/* Products List inventory */}
               <div className="space-y-4">
-                <h3 className="font-extrabold text-lg text-slate-700 dark:text-slate-300">Active Frame listings ({products.length})</h3>
+                <h3 className="font-extrabold text-lg text-[var(--noc-ink)] ">Active Frame listings ({products.length})</h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {products.map((prod) => (
                     <div
                       key={prod.id}
-                      className="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-gray-150 dark:border-slate-850 flex items-center justify-between shadow-xs"
+                      className="bg-[var(--noc-surface)]  p-4 rounded-2xl border border-gray-150  flex items-center justify-between shadow-xs"
                     >
                       <div className="flex items-center space-x-3">
-                        <span className="text-4xl shrink-0 bg-slate-100 dark:bg-slate-850 p-2.5 rounded-xl">
+                        <span className="text-4xl shrink-0 bg-[var(--noc-surface-muted)]  p-2.5 rounded-xl">
                           {prod.image && prod.image.startsWith("http") ? "📷" : prod.image || "👓"}
                         </span>
                         <div>
                           <h4 className="font-bold text-sm truncate max-w-xs">{prod.name}</h4>
-                          <p className="text-[10px] text-slate-400 capitalize">{prod.category} | रु {Number(prod.price || 0).toLocaleString()}</p>
+                          <p className="text-[10px] text-[var(--noc-muted)] capitalize">{prod.category} | रु {Number(prod.price || 0).toLocaleString()}</p>
                         </div>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleDeleteProduct(prod.id)}
-                        className="text-red-500 hover:text-red-600 p-2 hover:bg-red-50 dark:hover:bg-red-950/20 rounded-xl transition-all cursor-pointer"
+                        className="text-red-500 hover:text-red-600 p-2 hover:bg-red-50 :bg-red-950/20 rounded-xl transition-all cursor-pointer"
                         aria-label="Delete product"
                       >
                         <Trash2 className="w-4.5 h-4.5" />
