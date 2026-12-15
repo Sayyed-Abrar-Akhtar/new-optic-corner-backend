@@ -37,28 +37,28 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <main className="h-[100dvh] w-full overflow-hidden bg-slate-950 flex flex-col items-center justify-center gap-5 px-4 py-3 sm:px-6 relative">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,rgba(37,99,235,0.15),rgba(255,255,255,0))]" />
+    <main className="h-[100dvh] w-full overflow-hidden bg-[var(--noc-canvas)] text-[var(--noc-ink)] flex flex-col items-center justify-center gap-5 px-4 py-3 sm:px-6 relative">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,rgba(39,135,131,0.14),rgba(255,255,255,0))]" />
       
       <div className="w-full sm:max-w-md relative z-10 text-center space-y-2 shrink-0">
         <span className="text-4xl select-none">🛡️</span>
-        <h2 className="text-3xl font-extrabold tracking-tight text-white uppercase">
+        <h2 className="text-3xl font-extrabold tracking-tight text-[var(--noc-ink)] uppercase">
           NOC Admin Portal
         </h2>
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-[var(--noc-muted)]">
           New Optic Corner Control Desk
         </p>
       </div>
 
       <div className="w-full sm:max-w-md relative z-10 shrink-0">
-        <div className="bg-slate-900 border border-slate-800 py-6 px-6 shadow-2xl rounded-3xl space-y-5">
+        <div className="bg-[var(--noc-surface)] border border-[var(--noc-border)] py-6 px-6 shadow-xl rounded-3xl space-y-5">
           <form onSubmit={handleSubmit} className="space-y-4 text-xs">
             <div>
-              <label className="block text-slate-400 font-bold mb-1.5 uppercase tracking-wide">
+              <label className="block text-[var(--noc-ink-soft)] font-bold mb-1.5 uppercase tracking-wide">
                 Admin Username
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[var(--noc-muted)]">
                   <User className="w-4 h-4" />
                 </div>
                 <input
@@ -67,17 +67,17 @@ export default function AdminLoginPage() {
                   placeholder="admin"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 text-white placeholder-slate-600 rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+                  className="w-full bg-[var(--noc-surface)] border border-[var(--noc-border-strong)] text-[var(--noc-ink)] placeholder:text-[var(--noc-muted)] rounded-xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--noc-focus)] focus:border-transparent transition-all"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-slate-400 font-bold mb-1.5 uppercase tracking-wide">
+              <label className="block text-[var(--noc-ink-soft)] font-bold mb-1.5 uppercase tracking-wide">
                 Security Password
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[var(--noc-muted)]">
                   <Lock className="w-4 h-4" />
                 </div>
                 <input
@@ -86,12 +86,12 @@ export default function AdminLoginPage() {
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-800 text-white placeholder-slate-600 rounded-xl pl-10 pr-10 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all"
+                  className="w-full bg-[var(--noc-surface)] border border-[var(--noc-border-strong)] text-[var(--noc-ink)] placeholder:text-[var(--noc-muted)] rounded-xl pl-10 pr-10 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--noc-focus)] focus:border-transparent transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 hover:text-slate-300"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-[var(--noc-muted)] hover:text-slate-300"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -108,7 +108,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full bg-blue-600 hover:bg-blue-500 disabled:bg-blue-800 text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-lg hover:shadow-blue-500/20 text-sm cursor-pointer"
+              className="w-full bg-[var(--noc-brand)] hover:bg-[var(--noc-brand-hover)] disabled:opacity-60 text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-lg hover:shadow-[var(--noc-brand)]/20 text-sm cursor-pointer"
             >
               {isLoading ? "Authenticating Session..." : "Secure Login Portal"}
             </button>

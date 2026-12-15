@@ -256,7 +256,7 @@ export default function AdminDashboardPage() {
 
   if (!isAuth) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-500">
+      <div className="noc-page min-h-screen flex items-center justify-center text-[var(--noc-muted)]">
         <Clock className="w-6 h-6 animate-spin mr-2" />
         <span>Loading Control Desk...</span>
       </div>
@@ -264,7 +264,7 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-55 text-slate-900 dark:bg-slate-950 dark:text-slate-100 flex flex-col">
+    <div className="noc-page min-h-screen flex flex-col">
       {/* Dashboard Top bar */}
       <header className="bg-slate-900 text-white py-4 px-6 border-b border-slate-800 flex justify-between items-center shadow-md">
         <div className="flex items-center space-x-2">

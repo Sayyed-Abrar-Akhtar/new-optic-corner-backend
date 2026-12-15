@@ -1,1 +1,118 @@
 @import "tailwindcss";
+
+/* NOC design system: change these tokens to restyle both applications. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --noc-canvas: #f5f8f6;
+  --noc-surface: #ffffff;
+  --noc-surface-muted: #edf3f0;
+  --noc-surface-raised: #ffffff;
+  --noc-ink: #173746;
+  --noc-ink-soft: #526a70;
+  --noc-muted: #718489;
+  --noc-border: #dce7e2;
+  --noc-border-strong: #c5d7d0;
+  --noc-brand: #176b68;
+  --noc-brand-hover: #105653;
+  --noc-brand-contrast: #ffffff;
+  --noc-accent: #b84f42;
+  --noc-success: #18794e;
+  --noc-warning: #a65b12;
+  --noc-danger: #b42318;
+  --noc-focus: #278783;
+  --noc-radius-sm: 0.625rem;
+  --noc-radius-md: 1rem;
+  --noc-radius-lg: 1.5rem;
+  --noc-shadow-card: 0 8px 28px -20px rgb(23 55 70 / 22%);
+}
+
+.dark {
+  color-scheme: dark;
+  --noc-canvas: #101b22;
+  --noc-surface: #172630;
+  --noc-surface-muted: #20343f;
+  --noc-surface-raised: #1b2d37;
+  --noc-ink: #edf5f2;
+  --noc-ink-soft: #c1d1d0;
+  --noc-muted: #9aafb0;
+  --noc-border: #344a53;
+  --noc-border-strong: #49616a;
+  --noc-brand: #55aaa0;
+  --noc-brand-hover: #70beb3;
+  --noc-brand-contrast: #10252a;
+  --noc-accent: #e17a6c;
+  --noc-success: #57c28a;
+  --noc-warning: #efb45e;
+  --noc-danger: #ff8178;
+  --noc-focus: #70c8bd;
+  --noc-shadow-card: 0 12px 34px -20px rgb(0 0 0 / 48%);
+}
+
+@theme inline {
+  --color-background: var(--noc-canvas);
+  --color-foreground: var(--noc-ink);
+  --font-sans: var(--font-geist-sans, Arial, Helvetica, sans-serif);
+  --font-mono: var(--font-geist-mono, monospace);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  background: var(--noc-canvas);
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background: var(--noc-canvas);
+  color: var(--noc-ink);
+  font-family: var(--font-geist-sans, Arial, Helvetica, sans-serif);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: color-mix(in srgb, var(--noc-brand) 22%, transparent); color: var(--noc-ink); }
+
+:focus-visible {
+  outline: 2px solid var(--noc-focus);
+  outline-offset: 3px;
+}
+
+img, svg { max-width: 100%; }
+
+button, input, select, textarea { font: inherit; }
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select,
+textarea {
+  color: var(--noc-ink);
+}
+
+input::placeholder, textarea::placeholder { color: var(--noc-muted); opacity: 1; }
+
+select option {
+  color: var(--noc-ink);
+  background: var(--noc-surface);
+}
+
+button:disabled { cursor: not-allowed; opacity: 0.58; }
+
+/* Shared semantic building blocks for new and progressively migrated UI. */
+.noc-page { min-height: 100vh; background: var(--noc-canvas); color: var(--noc-ink); }
+.noc-surface { background: var(--noc-surface); color: var(--noc-ink); border: 1px solid var(--noc-border); border-radius: var(--noc-radius-lg); box-shadow: var(--noc-shadow-card); }
+.noc-surface-muted { background: var(--noc-surface-muted); color: var(--noc-ink); border: 1px solid var(--noc-border); border-radius: var(--noc-radius-md); }
+.noc-text-muted { color: var(--noc-muted); }
+.noc-field { width: 100%; min-height: 2.75rem; border: 1px solid var(--noc-border-strong); border-radius: var(--noc-radius-sm); background: var(--noc-surface); color: var(--noc-ink); padding: 0.7rem 0.9rem; }
+.noc-field:focus { outline: 2px solid var(--noc-focus); outline-offset: 1px; border-color: var(--noc-focus); }
+.noc-button-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border: 1px solid transparent; border-radius: 999px; background: var(--noc-brand); color: var(--noc-brand-contrast); font-weight: 700; padding: 0.75rem 1.25rem; transition: background .18s ease, transform .18s ease; }
+.noc-button-primary:hover { background: var(--noc-brand-hover); }
+.noc-filter { border: 1px solid var(--noc-border); border-radius: 999px; background: var(--noc-surface-muted); color: var(--noc-ink-soft); padding: .55rem 1rem; font-weight: 650; }
+.noc-filter[aria-pressed="true"], .noc-filter[data-active="true"] { background: var(--noc-brand); color: var(--noc-brand-contrast); border-color: var(--noc-brand); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
