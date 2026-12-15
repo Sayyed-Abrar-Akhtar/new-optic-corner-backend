@@ -37,7 +37,7 @@ export async function POST(request: Request) {
   try {
     await connectToDatabase();
     const body = await request.json();
-    const { name, category, price, tag, image, desc, shape, duration, lensType, gender, material, frameColour, features, seo, faqs } = body;
+    const { name, category, price, tag, image, desc, shape, duration, lensType, gender, material, frameColour, features, seo, faqs, sourceProductId } = body;
     const status = body.status === "draft" ? "draft" : "published";
     if (!name?.trim() || !CATEGORIES.includes(category) || !desc?.trim() || (status === "published" && !(Number(price) > 0))) {
       return NextResponse.json({ error: "A name, valid category and description are required. Published products also need a price greater than zero." }, { status: 400 });
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
       name: name.trim(), category, ...(Number.isFinite(Number(price)) && Number(price) > 0 ? { price: Number(price) } : {}),
       tag, image: image || "👓", desc: desc.trim(), shape, duration, lensType, gender, material, frameColour,
       features: Array.isArray(features) ? features.filter((value: unknown) => typeof value === "string").slice(0, 30) : [],
-      status, seo: seo && typeof seo === "object" ? seo : undefined,
+      status, sourceProductId: status === "draft" && sourceProductId ? sourceProductId : undefined,\n      seo: seo && typeof seo === "object" ? seo : undefined,
       faqs: Array.isArray(faqs) ? faqs.slice(0, 12) : []
     });
     return NextResponse.json({ success: true, product: { id: newProduct._id.toString(), name: newProduct.name, category: newProduct.category, price: newProduct.price, status: newProduct.status } }, { status: 201 });
