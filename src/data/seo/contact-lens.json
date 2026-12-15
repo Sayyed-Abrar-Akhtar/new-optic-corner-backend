@@ -1,0 +1,12 @@
+{
+  "category": "contactlens",
+  "primaryKeywords": [
+    { "keyword": "contact lenses in Nepal", "language": "en", "intent": "transactional", "priority": "high", "evidence": "suggested" },
+    { "keyword": "contact lens price in Nepal", "language": "en", "intent": "transactional", "priority": "high", "evidence": "suggested" },
+    { "keyword": "कन्ट्याक्ट लेन्स", "language": "ne", "intent": "commercial", "priority": "medium", "evidence": "suggested" },
+    { "keyword": "contact lens Nepal", "language": "ne-Latn", "intent": "transactional", "priority": "medium", "evidence": "suggested" }
+  ],
+  "attributes": ["brand", "lensType", "replacementSchedule", "power", "baseCurve", "diameter", "packSize", "colour", "expiryDate", "manufacturer"],
+  "faqTopics": ["How do I choose contact lenses?", "What is the difference between daily and monthly lenses?", "Do I need an eye-care professional's fitting?", "How should contact lenses be stored?", "How can I check the expiry date?"],
+  "safetyRules": ["Never invent power, base curve, diameter, material or expiry.", "Do not recommend a lens without appropriate fitting guidance.", "Do not imply cosmetic lenses are risk-free."]
+}
