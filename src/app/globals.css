@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 /* NOC design system: change these tokens to restyle both applications. */
-@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   color-scheme: light;
@@ -28,27 +27,6 @@
   --noc-shadow-card: 0 8px 28px -20px rgb(23 55 70 / 22%);
 }
 
-.dark {
-  color-scheme: dark;
-  --noc-canvas: #101b22;
-  --noc-surface: #172630;
-  --noc-surface-muted: #20343f;
-  --noc-surface-raised: #1b2d37;
-  --noc-ink: #edf5f2;
-  --noc-ink-soft: #c1d1d0;
-  --noc-muted: #9aafb0;
-  --noc-border: #344a53;
-  --noc-border-strong: #49616a;
-  --noc-brand: #55aaa0;
-  --noc-brand-hover: #70beb3;
-  --noc-brand-contrast: #10252a;
-  --noc-accent: #e17a6c;
-  --noc-success: #57c28a;
-  --noc-warning: #efb45e;
-  --noc-danger: #ff8178;
-  --noc-focus: #70c8bd;
-  --noc-shadow-card: 0 12px 34px -20px rgb(0 0 0 / 48%);
-}
 
 @theme inline {
   --color-background: var(--noc-canvas);
