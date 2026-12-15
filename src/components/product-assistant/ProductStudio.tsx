@@ -15,7 +15,7 @@ export default function ProductStudio({ products, onSaved }: { products: Product
   const [mode, setMode] = useState<"new" | "existing" | null>(null);
   const [task, setTask] = useState<"seo" | "full" | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory | null>(null);
-  const [savedDraftId, setSavedDraftId] = useState("");
+  const [savedDraftId, setSavedDraftId] = useState("");\n  const [sourceProductId, setSourceProductId] = useState("");
   const [input, setInput] = useState("");
   const [selectedId, setSelectedId] = useState("");
   const [draft, setDraft] = useState<ProductDraft | null>(null);
@@ -75,7 +75,7 @@ export default function ProductStudio({ products, onSaved }: { products: Product
     try {
       const response = await fetch("/api/products", {
         method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin",
-        body: JSON.stringify({ ...draft, price: draft.price, image: draft.image || "👓", desc: draft.desc, status: "draft", seo: draft.seo, faqs: draft.faqs, features: draft.features, gender: draft.gender, material: draft.material, frameColour: draft.frameColour })
+        body: JSON.stringify({ ...draft, price: draft.price, image: draft.image || "👓", desc: draft.desc, status: "draft", seo: draft.seo, faqs: draft.faqs, features: draft.features, gender: draft.gender, material: draft.material, frameColour: draft.frameColour, sourceProductId: sourceProductId || undefined })
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Could not save draft.");
@@ -102,7 +102,7 @@ export default function ProductStudio({ products, onSaved }: { products: Product
           </div>
           <p className="text-xs font-bold uppercase tracking-wide text-slate-500">What do you want to do?</p>
           <div className="grid grid-cols-2 gap-2">
-            <button className={mode === "new" ? "rounded-xl border-2 border-blue-500 bg-blue-50 p-3 text-left" : buttonClass + " p-3 text-left"} onClick={() => { setMode("new"); setTask(null); setSelectedCategory(null); }}><PackagePlus className="mb-1 h-5 w-5"/><b className="block">New product</b><small>Create a new draft</small></button>
+            <button className={mode === "new" ? "rounded-xl border-2 border-blue-500 bg-blue-50 p-3 text-left" : buttonClass + " p-3 text-left"} onClick={() => { setMode("new"); setTask(null); setSelectedCategory(null); setSourceProductId(""); }}><PackagePlus className="mb-1 h-5 w-5"/><b className="block">New product</b><small>Create a new draft</small></button>
             <button className={mode === "existing" ? "rounded-xl border-2 border-blue-500 bg-blue-50 p-3 text-left" : buttonClass + " p-3 text-left"} onClick={() => { setMode("existing"); setTask(null); }}><RefreshCw className="mb-1 h-5 w-5"/><b className="block">Existing product</b><small>Improve a listing</small></button>
           </div>
 
