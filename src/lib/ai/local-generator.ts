@@ -70,7 +70,7 @@ export function findKeywordSuggestions(category: ProductCategory, text: string) 
     .filter((item) => item.canonical === canonical)
     .flatMap((item) => item.terms.map((term) => ({
       keyword: term,
-      language: /[\\u0900-\\u097F]/.test(term) ? "ne" : /chasma|lens/i.test(term) ? "ne-Latn" : "en",
+      language: /[चसनब्लुप]/.test(term) ? "ne" : /chasma|lens/i.test(term) ? "ne-Latn" : "en",
       intent: "commercial", priority: "medium", evidence: "synonym-library", relevance: 1
     })));
   const localTerms = market.localIntentModifiers.slice(0, 3).map((item) => ({
