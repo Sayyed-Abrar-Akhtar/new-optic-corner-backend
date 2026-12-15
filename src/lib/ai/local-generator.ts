@@ -61,7 +61,22 @@ export function generateLocalDraft(input: string, categoryOverride?: ProductCate
 export function findKeywordSuggestions(category: ProductCategory, text: string) {
   const library = libraries[category];
   const tokens = new Set(text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
-  return library.primaryKeywords
-    .map((item) => ({ ...item, relevance: item.keyword.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).filter((token) => tokens.has(token)).length }))
+  const base = library.primaryKeywords.map((item) => ({
+    ...item,
+    relevance: item.keyword.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).filter((token) => tokens.has(token)).length
+  }));
+  const canonical = category === "bluecut" ? "blue cut glasses" : category === "powerglasses" ? "eyeglasses" : category === "contactlens" ? "contact lenses" : "sunglasses";
+  const related = market.synonyms
+    .filter((item) => item.canonical === canonical)
+    .flatMap((item) => item.terms.map((term) => ({
+      keyword: term,
+      language: /[\\u0900-\\u097F]/.test(term) ? "ne" : /chasma|lens/i.test(term) ? "ne-Latn" : "en",
+      intent: "commercial", priority: "medium", evidence: "synonym-library", relevance: 1
+    })));
+  const localTerms = market.localIntentModifiers.slice(0, 3).map((item) => ({
+    keyword: item.term, language: item.language, intent: item.intent,
+    priority: "medium", evidence: "local-intent-library", relevance: 0
+  }));
+  return [...base, ...related, ...localTerms]
     .sort((a, b) => b.relevance - a.relevance || (a.priority === "high" ? -1 : 1));
 }
