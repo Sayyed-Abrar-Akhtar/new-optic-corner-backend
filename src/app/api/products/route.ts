@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
-import type { FilterQuery } from "mongoose";
 import { connectToDatabase } from "@/lib/db";
-import Product, { IProduct } from "@/models/Product";
+import Product, { type IProduct } from "@/models/Product";
 import { verifyAdminRequest, adminUnauthorized } from "@/lib/admin-auth";
 
 const CATEGORIES = ["sunglasses", "powerglasses", "contactlens", "bluecut"] as const;
@@ -16,7 +15,7 @@ export async function GET(request: Request) {
     }
 
     await connectToDatabase();
-    const filter: FilterQuery<IProduct> = {};
+    const filter: { category?: IProduct["category"] } = {};
     if (category) filter.category = category as IProduct["category"];
     const dbProducts = await Product.find(filter).sort({ createdAt: -1 }).lean();
 
