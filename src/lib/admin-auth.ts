@@ -5,6 +5,11 @@ const SESSION_TTL_SECONDS = 60 * 60 * 8;
 
 function getSecret() {
   const secret = process.env.ADMIN_SESSION_SECRET;
+  console.info("[Auth config]", {
+    secretExists: Boolean(secret),
+    secretLength: secret?.length ?? 0,
+    nodeEnv: process.env.NODE_ENV,
+  });
   if (!secret || secret.length < 32) {
     throw new Error("ADMIN_SESSION_SECRET must be configured with at least 32 characters.");
   }
