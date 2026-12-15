@@ -639,7 +639,7 @@ export default function AdminDashboardPage() {
                         </span>
                         <div>
                           <h4 className="font-bold text-sm truncate max-w-xs">{prod.name}</h4>
-                          <p className="text-[10px] text-slate-400 capitalize">{prod.category} | रु {prod.price.toLocaleString()}</p>
+                          <p className="text-[10px] text-slate-400 capitalize">{prod.category} | रु {Number(prod.price || 0).toLocaleString()}</p>
                         </div>
                       </div>
                       <button
