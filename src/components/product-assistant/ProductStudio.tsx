@@ -28,7 +28,7 @@ export default function ProductStudio({ products, onSaved }: { products: Product
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
 
-  const imageMatches = useMemo(() => draft ? products.filter((p) => p.category === draft.category && p.image && /^https?:\\/\\//i.test(p.image)).slice(0, 4) : [], [products, draft]);
+  const imageMatches = useMemo(() => draft ? products.filter((p) => p.category === draft.category && p.image && /^https?:/i.test(p.image)).slice(0, 4) : [], [products, draft]);
 
   const matches = useMemo(() => {
     const q = input.toLowerCase().trim();
