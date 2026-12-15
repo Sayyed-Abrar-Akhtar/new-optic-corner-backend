@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Bot, Sparkles, Search, PackagePlus, RefreshCw, Cpu, CheckCircle2, AlertCircle } from "lucide-react";
 import { detectCategory, findKeywordSuggestions, generateLocalDraft, type ProductCategory, type ProductDraft } from "@/lib/ai/local-generator";
 import { improveProductDraft, isWebGPUAvailable, loadBrowserModel } from "@/lib/ai/webllm-client";
+import productTemplates from "@/data/catalogue/product-templates.json";
 
 type ProductRecord = { id: string; name: string; category: string; price: number; image?: string; desc?: string };
 type Message = { role: "assistant" | "user"; text: string };
@@ -15,6 +16,7 @@ export default function ProductStudio({ products, onSaved }: { products: Product
   const [mode, setMode] = useState<"new" | "existing" | null>(null);
   const [task, setTask] = useState<"seo" | "full" | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory | null>(null);
+  const [selectedTemplateId, setSelectedTemplateId] = useState("");
   const [savedDraftId, setSavedDraftId] = useState("");\n  const [sourceProductId, setSourceProductId] = useState("");
   const [input, setInput] = useState("");
   const [selectedId, setSelectedId] = useState("");
@@ -111,6 +113,7 @@ export default function ProductStudio({ products, onSaved }: { products: Product
             <div className="grid grid-cols-2 gap-2">
               {([["sunglasses","Sunglasses"],["powerglasses","Power glasses"],["bluecut","Blue-cut glasses"],["contactlens","Contact lenses"]] as [ProductCategory,string][]).map(([value,label]) => <button key={value} className={selectedCategory === value ? "rounded-xl border-2 border-blue-500 bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700" : buttonClass} onClick={() => setSelectedCategory(value)}>{label}{selectedCategory === value ? " ✓" : ""}</button>)}
             </div>
+            <select className={inputClass} value={selectedTemplateId} onChange={(e) => { const template = productTemplates.templates.find((item) => item.id === e.target.value); setSelectedTemplateId(e.target.value); if (template) { setSelectedCategory(template.category as ProductCategory); setInput([template.name, template.gender, template.shape, template.material].filter(Boolean).join(" ")); } }}><option value="">Start from a common style template (optional)…</option>{productTemplates.templates.filter((item) => !selectedCategory || item.category === selectedCategory).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
             <textarea className={inputClass + " min-h-28"} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Describe it naturally: Men's black rectangular blue-cut frame, lightweight, NPR 1500…"/>
             <button disabled={busy || !input.trim()} onClick={() => prepareDraft(input, selectedCategory || undefined)} className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 font-bold text-white disabled:opacity-50"><Sparkles className="h-4 w-4"/>Generate product draft</button>
           </>}
