@@ -12,7 +12,7 @@ export async function POST(request: Request, { params }: Context) {
     const draft = await Product.findById(id);
     if (!draft || draft.status !== "draft") return NextResponse.json({ error: "Product draft not found." }, { status: 404 });
     if (!(Number(draft.price) > 0)) return NextResponse.json({ error: "Add a valid price before publishing." }, { status: 400 });
-    if (!draft.name || !draft.desc || !draft.image) return NextResponse.json({ error: "Complete the title, description and image before publishing." }, { status: 400 });
+    if (!draft.name || !draft.desc || !draft.image || !/^https?:/i.test(draft.image)) return NextResponse.json({ error: "Add a real product image URL before publishing." }, { status: 400 });
 
     if (draft.sourceProductId) {
       const original = await Product.findById(draft.sourceProductId);
