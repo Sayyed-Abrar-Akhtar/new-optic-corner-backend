@@ -17,7 +17,8 @@ export default function ProductStudio({ products, onSaved }: { products: Product
   const [task, setTask] = useState<"seo" | "full" | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory | null>(null);
   const [selectedTemplateId, setSelectedTemplateId] = useState("");
-  const [savedDraftId, setSavedDraftId] = useState("");\n  const [sourceProductId, setSourceProductId] = useState("");
+  const [savedDraftId, setSavedDraftId] = useState("");
+  const [sourceProductId, setSourceProductId] = useState("");
   const [input, setInput] = useState("");
   const [selectedId, setSelectedId] = useState("");
   const [draft, setDraft] = useState<ProductDraft | null>(null);
@@ -143,7 +144,8 @@ export default function ProductStudio({ products, onSaved }: { products: Product
             <div><label className="mb-1 block text-xs font-bold text-slate-500">Keywords</label><p className="rounded-lg bg-slate-50 p-3 text-xs text-slate-600">{[draft.seo.primaryKeyword, ...draft.seo.secondaryKeywords].join(" · ")}</p></div>
             <div><label className="mb-1 block text-xs font-bold text-slate-500">FAQs</label><div className="space-y-2">{draft.faqs.map((faq, index) => <div key={index} className="rounded-lg bg-slate-50 p-3 text-sm"><b>{faq.question}</b><p className="mt-1 text-xs text-slate-600">{faq.answer}</p><span className={faq.verified ? "text-emerald-700" : "text-amber-700"}>{faq.verified ? "Verified" : "Needs product confirmation"}</span></div>)}</div></div>
             {draft.missingInformation.length > 0 && <div className="rounded-xl bg-amber-50 p-3 text-xs text-amber-800"><b>Still needs confirmation:</b> {draft.missingInformation.join(", ")}</div>}
-            <button disabled={busy || saved} onClick={saveDraft} className="w-full rounded-xl bg-emerald-600 px-4 py-3 font-bold text-white disabled:opacity-50">{saved ? <><CheckCircle2 className="mr-2 inline h-4 w-4"/>Draft saved</> : "Save as unpublished product draft"}</button>\n            {savedDraftId && <button disabled={busy || !draft.price || draft.price <= 0} onClick={async () => { setBusy(true); try { const response = await fetch(`/api/products/${savedDraftId}/publish`, { method: "POST", credentials: "same-origin" }); const data = await response.json(); if (!response.ok) throw new Error(data.error || "Publish failed"); setModelStatus("Product published"); onSaved(); } catch (e) { setError(e instanceof Error ? e.message : "Publish failed"); } finally { setBusy(false); } }} className="w-full rounded-xl border border-emerald-600 px-4 py-3 font-bold text-emerald-700 disabled:opacity-50">Approve and publish product</button>}
+            <button disabled={busy || saved} onClick={saveDraft} className="w-full rounded-xl bg-emerald-600 px-4 py-3 font-bold text-white disabled:opacity-50">{saved ? <><CheckCircle2 className="mr-2 inline h-4 w-4"/>Draft saved</> : "Save as unpublished product draft"}</button>
+            {savedDraftId && <button disabled={busy || !draft.price || draft.price <= 0} onClick={async () => { setBusy(true); try { const response = await fetch(`/api/products/${savedDraftId}/publish`, { method: "POST", credentials: "same-origin" }); const data = await response.json(); if (!response.ok) throw new Error(data.error || "Publish failed"); setModelStatus("Product published"); onSaved(); } catch (e) { setError(e instanceof Error ? e.message : "Publish failed"); } finally { setBusy(false); } }} className="w-full rounded-xl border border-emerald-600 px-4 py-3 font-bold text-emerald-700 disabled:opacity-50">Approve and publish product</button>}
           </>}
         </div>
       </div>
