@@ -1,0 +1,547 @@
+{
+  "version": 1,
+  "notice": "Design and merchandising templates only. Not live stock, supplier SKUs, brands, verified specifications, or sellable products. Confirm supplier, inventory, price, image and claims before publishing.",
+  "templates": [
+    {
+      "id": "sun-aviator-metal",
+      "category": "sunglasses",
+      "name": "Classic Metal Aviator",
+      "gender": "unisex",
+      "shape": "aviator",
+      "material": "metal",
+      "keywords": [
+        "aviator sunglasses",
+        "metal aviator sunglasses"
+      ],
+      "attributesToConfirm": [
+        "lens colour",
+        "UV rating",
+        "polarization",
+        "frame material"
+      ]
+    },
+    {
+      "id": "sun-wayfarer-acetate",
+      "category": "sunglasses",
+      "name": "Wayfarer Acetate Frame",
+      "gender": "unisex",
+      "shape": "wayfarer",
+      "material": "acetate",
+      "keywords": [
+        "wayfarer sunglasses",
+        "acetate sunglasses"
+      ],
+      "attributesToConfirm": [
+        "lens colour",
+        "UV rating",
+        "frame material"
+      ]
+    },
+    {
+      "id": "sun-square-black",
+      "category": "sunglasses",
+      "name": "Black Square Sunglasses",
+      "gender": "unisex",
+      "shape": "square",
+      "keywords": [
+        "black square sunglasses",
+        "square sunglasses"
+      ],
+      "attributesToConfirm": [
+        "lens colour",
+        "UV rating",
+        "frame material"
+      ]
+    },
+    {
+      "id": "sun-round-retro",
+      "category": "sunglasses",
+      "name": "Retro Round Sunglasses",
+      "gender": "unisex",
+      "shape": "round",
+      "keywords": [
+        "round sunglasses",
+        "retro sunglasses"
+      ],
+      "attributesToConfirm": [
+        "lens colour",
+        "UV rating",
+        "frame material"
+      ]
+    },
+    {
+      "id": "sun-cat-eye",
+      "category": "sunglasses",
+      "name": "Women's Cat-Eye Sunglasses",
+      "gender": "women",
+      "shape": "cat-eye",
+      "keywords": [
+        "cat eye sunglasses for women"
+      ],
+      "attributesToConfirm": [
+        "lens colour",
+        "UV rating",
+        "frame material"
+      ]
+    },
+    {
+      "id": "sun-oversized",
+      "category": "sunglasses",
+      "name": "Oversized Fashion Sunglasses",
+      "gender": "women",
+      "shape": "oversized",
+      "keywords": [
+        "oversized sunglasses"
+      ],
+      "attributesToConfirm": [
+        "lens colour",
+        "UV rating",
+        "frame material"
+      ]
+    },
+    {
+      "id": "sun-rectangle-slim",
+      "category": "sunglasses",
+      "name": "Slim Rectangular Sunglasses",
+      "gender": "unisex",
+      "shape": "rectangular",
+      "keywords": [
+        "rectangular sunglasses",
+        "slim sunglasses"
+      ],
+      "attributesToConfirm": [
+        "lens colour",
+        "UV rating",
+        "frame material"
+      ]
+    },
+    {
+      "id": "sun-transparent",
+      "category": "sunglasses",
+      "name": "Transparent Frame Sunglasses",
+      "gender": "unisex",
+      "shape": "square",
+      "material": "acetate",
+      "keywords": [
+        "transparent frame sunglasses"
+      ],
+      "attributesToConfirm": [
+        "lens colour",
+        "UV rating",
+        "frame material"
+      ]
+    },
+    {
+      "id": "power-rectangle",
+      "category": "powerglasses",
+      "name": "Everyday Rectangular Optical Frame",
+      "gender": "men",
+      "shape": "rectangular",
+      "keywords": [
+        "rectangular eyeglasses",
+        "men's power glasses"
+      ],
+      "attributesToConfirm": [
+        "frame width",
+        "bridge width",
+        "temple length",
+        "material"
+      ]
+    },
+    {
+      "id": "power-round-metal",
+      "category": "powerglasses",
+      "name": "Minimal Round Metal Frame",
+      "gender": "unisex",
+      "shape": "round",
+      "material": "metal",
+      "keywords": [
+        "round metal eyeglasses",
+        "thin metal glasses"
+      ],
+      "attributesToConfirm": [
+        "frame width",
+        "bridge width",
+        "temple length",
+        "material"
+      ]
+    },
+    {
+      "id": "power-square-acetate",
+      "category": "powerglasses",
+      "name": "Bold Square Acetate Frame",
+      "gender": "unisex",
+      "shape": "square",
+      "material": "acetate",
+      "keywords": [
+        "square eyeglasses",
+        "acetate frames"
+      ],
+      "attributesToConfirm": [
+        "frame width",
+        "bridge width",
+        "temple length",
+        "material"
+      ]
+    },
+    {
+      "id": "power-browline",
+      "category": "powerglasses",
+      "name": "Browline Clubmaster Frame",
+      "gender": "unisex",
+      "shape": "browline",
+      "keywords": [
+        "browline glasses",
+        "clubmaster eyeglasses"
+      ],
+      "attributesToConfirm": [
+        "frame width",
+        "bridge width",
+        "temple length",
+        "material"
+      ]
+    },
+    {
+      "id": "power-cat-eye",
+      "category": "powerglasses",
+      "name": "Women's Cat-Eye Optical Frame",
+      "gender": "women",
+      "shape": "cat-eye",
+      "keywords": [
+        "cat eye eyeglasses for women"
+      ],
+      "attributesToConfirm": [
+        "frame width",
+        "bridge width",
+        "temple length",
+        "material"
+      ]
+    },
+    {
+      "id": "power-transparent",
+      "category": "powerglasses",
+      "name": "Transparent Crystal Frame",
+      "gender": "unisex",
+      "shape": "rectangular",
+      "material": "acetate",
+      "keywords": [
+        "transparent eyeglasses",
+        "clear frame glasses"
+      ],
+      "attributesToConfirm": [
+        "frame width",
+        "bridge width",
+        "temple length",
+        "material"
+      ]
+    },
+    {
+      "id": "power-half-rim",
+      "category": "powerglasses",
+      "name": "Lightweight Half-Rim Frame",
+      "gender": "unisex",
+      "shape": "half-rim",
+      "keywords": [
+        "half rim eyeglasses",
+        "lightweight optical frame"
+      ],
+      "attributesToConfirm": [
+        "frame width",
+        "bridge width",
+        "temple length",
+        "material"
+      ]
+    },
+    {
+      "id": "power-oval",
+      "category": "powerglasses",
+      "name": "Vintage Oval Optical Frame",
+      "gender": "unisex",
+      "shape": "oval",
+      "keywords": [
+        "oval eyeglasses",
+        "vintage glasses frame"
+      ],
+      "attributesToConfirm": [
+        "frame width",
+        "bridge width",
+        "temple length",
+        "material"
+      ]
+    },
+    {
+      "id": "bluecut-clear-rectangle",
+      "category": "bluecut",
+      "name": "Clear Rectangular Blue-Cut Frame",
+      "gender": "unisex",
+      "shape": "rectangular",
+      "keywords": [
+        "blue cut glasses",
+        "clear frame blue light glasses"
+      ],
+      "attributesToConfirm": [
+        "lens filter specification",
+        "coating",
+        "frame material"
+      ]
+    },
+    {
+      "id": "bluecut-round-metal",
+      "category": "bluecut",
+      "name": "Round Metal Blue-Cut Glasses",
+      "gender": "unisex",
+      "shape": "round",
+      "material": "metal",
+      "keywords": [
+        "round blue cut glasses",
+        "blue light glasses"
+      ],
+      "attributesToConfirm": [
+        "lens filter specification",
+        "coating",
+        "frame material"
+      ]
+    },
+    {
+      "id": "bluecut-black-square",
+      "category": "bluecut",
+      "name": "Black Square Blue-Cut Glasses",
+      "gender": "men",
+      "shape": "square",
+      "keywords": [
+        "blue cut glasses for men",
+        "black blue light glasses"
+      ],
+      "attributesToConfirm": [
+        "lens filter specification",
+        "coating",
+        "frame material"
+      ]
+    },
+    {
+      "id": "bluecut-transparent",
+      "category": "bluecut",
+      "name": "Transparent Blue-Cut Frame",
+      "gender": "unisex",
+      "shape": "square",
+      "keywords": [
+        "transparent blue cut glasses"
+      ],
+      "attributesToConfirm": [
+        "lens filter specification",
+        "coating",
+        "frame material"
+      ]
+    },
+    {
+      "id": "bluecut-tr90",
+      "category": "bluecut",
+      "name": "Lightweight TR90 Blue-Cut Frame",
+      "gender": "unisex",
+      "material": "TR90",
+      "shape": "rectangular",
+      "keywords": [
+        "lightweight blue cut glasses",
+        "TR90 blue cut glasses"
+      ],
+      "attributesToConfirm": [
+        "actual material",
+        "lens filter specification",
+        "coating"
+      ]
+    },
+    {
+      "id": "bluecut-oversized",
+      "category": "bluecut",
+      "name": "Oversized Blue-Cut Glasses",
+      "gender": "women",
+      "shape": "oversized",
+      "keywords": [
+        "oversized blue light glasses"
+      ],
+      "attributesToConfirm": [
+        "lens filter specification",
+        "coating",
+        "frame material"
+      ]
+    },
+    {
+      "id": "bluecut-browline",
+      "category": "bluecut",
+      "name": "Browline Blue-Cut Glasses",
+      "gender": "unisex",
+      "shape": "browline",
+      "keywords": [
+        "browline blue cut glasses"
+      ],
+      "attributesToConfirm": [
+        "lens filter specification",
+        "coating",
+        "frame material"
+      ]
+    },
+    {
+      "id": "bluecut-slim-metal",
+      "category": "bluecut",
+      "name": "Slim Metal Blue-Cut Frame",
+      "gender": "unisex",
+      "shape": "rectangular",
+      "material": "metal",
+      "keywords": [
+        "metal blue cut glasses",
+        "slim blue light glasses"
+      ],
+      "attributesToConfirm": [
+        "lens filter specification",
+        "coating",
+        "frame material"
+      ]
+    },
+    {
+      "id": "contact-clear-daily",
+      "category": "contactlens",
+      "name": "Clear Daily Disposable Contact Lenses",
+      "gender": "unisex",
+      "keywords": [
+        "daily contact lenses",
+        "clear contact lenses"
+      ],
+      "attributesToConfirm": [
+        "brand",
+        "power",
+        "base curve",
+        "diameter",
+        "material",
+        "pack size",
+        "expiry"
+      ]
+    },
+    {
+      "id": "contact-clear-monthly",
+      "category": "contactlens",
+      "name": "Clear Monthly Contact Lenses",
+      "gender": "unisex",
+      "keywords": [
+        "monthly contact lenses",
+        "clear contact lenses"
+      ],
+      "attributesToConfirm": [
+        "brand",
+        "power",
+        "base curve",
+        "diameter",
+        "material",
+        "pack size",
+        "expiry"
+      ]
+    },
+    {
+      "id": "contact-toric",
+      "category": "contactlens",
+      "name": "Toric Contact Lenses",
+      "gender": "unisex",
+      "keywords": [
+        "toric contact lenses",
+        "astigmatism contact lenses"
+      ],
+      "attributesToConfirm": [
+        "brand",
+        "power",
+        "cylinder",
+        "axis",
+        "base curve",
+        "diameter",
+        "expiry"
+      ]
+    },
+    {
+      "id": "contact-colour-brown",
+      "category": "contactlens",
+      "name": "Brown Cosmetic Contact Lenses",
+      "gender": "unisex",
+      "keywords": [
+        "brown coloured contact lenses",
+        "brown color contacts"
+      ],
+      "attributesToConfirm": [
+        "brand",
+        "power availability",
+        "base curve",
+        "diameter",
+        "replacement schedule",
+        "expiry"
+      ]
+    },
+    {
+      "id": "contact-colour-grey",
+      "category": "contactlens",
+      "name": "Grey Cosmetic Contact Lenses",
+      "gender": "unisex",
+      "keywords": [
+        "grey coloured contact lenses",
+        "grey color contacts"
+      ],
+      "attributesToConfirm": [
+        "brand",
+        "power availability",
+        "base curve",
+        "diameter",
+        "replacement schedule",
+        "expiry"
+      ]
+    },
+    {
+      "id": "contact-colour-hazel",
+      "category": "contactlens",
+      "name": "Hazel Cosmetic Contact Lenses",
+      "gender": "unisex",
+      "keywords": [
+        "hazel coloured contact lenses",
+        "hazel color contacts"
+      ],
+      "attributesToConfirm": [
+        "brand",
+        "power availability",
+        "base curve",
+        "diameter",
+        "replacement schedule",
+        "expiry"
+      ]
+    },
+    {
+      "id": "contact-monthly-colour",
+      "category": "contactlens",
+      "name": "Monthly Coloured Contact Lenses",
+      "gender": "unisex",
+      "keywords": [
+        "monthly coloured contact lenses"
+      ],
+      "attributesToConfirm": [
+        "brand",
+        "colour",
+        "power availability",
+        "base curve",
+        "diameter",
+        "expiry"
+      ]
+    },
+    {
+      "id": "contact-prescription",
+      "category": "contactlens",
+      "name": "Prescription Clear Contact Lenses",
+      "gender": "unisex",
+      "keywords": [
+        "prescription contact lenses",
+        "clear power contact lenses"
+      ],
+      "attributesToConfirm": [
+        "brand",
+        "power",
+        "base curve",
+        "diameter",
+        "replacement schedule",
+        "expiry"
+      ]
+    }
+  ]
+}
