@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "market": { "country": "Nepal", "currency": "NPR", "languages": ["en", "ne", "ne-Latn"], "localModifiers": ["in Nepal", "Nepal", "online Nepal", "नेपालमा", "नेपालमा अनलाइन"] },
+  "evidencePolicy": { "volume": "unknown-until-researched", "neverInventSearchVolume": true, "separateObservedQueriesFromSuggestions": true, "sources": ["Google Search Console", "Google Trends", "keyword research", "customer search logs"], "lastResearched": null },
+  "languageGuidance": { "primary": "en", "secondary": ["ne", "ne-Latn"], "useTranslationsNaturally": true, "doNotStuffAllLanguagesIntoTitles": true, "romanNepaliIsSearchSynonymNotFormalTranslation": true },
+  "contentRules": {
+    "title": { "minChars": 30, "maxChars": 70, "pattern": ["brandOrModel", "productType", "distinctiveVerifiedAttribute"], "avoid": ["keyword stuffing", "unsupported claims", "unverified brand names"] },
+    "metaTitle": { "minChars": 30, "maxChars": 60 },
+    "metaDescription": { "minChars": 110, "maxChars": 160, "includeLocalContextWhenNatural": true },
+    "description": { "sections": ["product overview", "verified features", "fit and style", "care or usage", "local buying context"], "neverInventSpecifications": true },
+    "faq": { "defaultCount": 4, "answerOnlyFromVerifiedFacts": true, "unanswerableQuestionsMustBeFlagged": true }
+  },
+  "synonyms": [
+    { "canonical": "eyeglasses", "terms": ["glasses", "spectacles", "chasma", "चस्मा"], "languages": ["en", "ne-Latn", "ne"] },
+    { "canonical": "sunglasses", "terms": ["sun glasses", "sunglass", "सनग्लास", "घामको चस्मा"], "languages": ["en", "ne"] },
+    { "canonical": "blue cut glasses", "terms": ["blue light glasses", "bluecut chasma", "blue cut chasma", "ब्लु कट चस्मा"], "languages": ["en", "ne-Latn", "ne"] },
+    { "canonical": "power glasses", "terms": ["prescription glasses", "number wala chasma", "power chasma", "पावर चस्मा"], "languages": ["en", "ne-Latn", "ne"] },
+    { "canonical": "contact lenses", "terms": ["contact lens", "lens", "कन्ट्याक्ट लेन्स"], "languages": ["en", "ne"] }
+  ],
+  "localIntentModifiers": [
+    { "term": "price in Nepal", "language": "en", "intent": "transactional" },
+    { "term": "नेपालमा मूल्य", "language": "ne", "intent": "transactional" },
+    { "term": "online Nepal", "language": "en", "intent": "transactional" },
+    { "term": "कहाँ पाइन्छ", "language": "ne", "intent": "transactional" },
+    { "term": "sasto chasma", "language": "ne-Latn", "intent": "transactional" }
+  ]
+}
