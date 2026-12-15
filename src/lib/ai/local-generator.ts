@@ -28,8 +28,9 @@ export function generateLocalDraft(input: string, categoryOverride?: ProductCate
   const source = clean(input);
   const category = categoryOverride || detectCategory(source);
   const lower = source.toLowerCase();
-  const priceMatch = source.match(/(?:npr|rs\.?|रु\.?|रु)?\s*([0-9][0-9,]*)\s*(?:npr|rupees?)?/i);
-  const price = priceMatch ? Number(priceMatch[1].replace(/,/g, "")) : undefined;
+  const priceMatch = source.match(/(?:npr|rs\.?|रु\.?|price)\s*([0-9][0-9,]*)|([0-9][0-9,]*)\s*(?:npr|rupees?)/i);
+  const priceValue = priceMatch?.[1] || priceMatch?.[2];
+  const price = priceValue ? Number(priceValue.replace(/,/g, "")) : undefined;
   const gender = /\bmen'?s?\b|\bmale\b|पुरुष/i.test(source) ? "men" : /\bwomen'?s?\b|\bfemale\b|महिला/i.test(source) ? "women" : /\bunisex\b/i.test(source) ? "unisex" : undefined;
   const shapeList = ["aviator","wayfarer","rectangular","rectangle","round","square","cat-eye","browline","oval","geometric","oversized"];
   const shape = shapeList.find((item) => lower.includes(item));
@@ -41,7 +42,7 @@ export function generateLocalDraft(input: string, categoryOverride?: ProductCate
   const library = libraries[category];
   const primaryKeyword = library.primaryKeywords[0]?.keyword || "eyewear";
   const withoutPrice = priceMatch ? source.replace(priceMatch[0], " ") : source;
-  const name = clean(withoutPrice.replace(/\\b(?:price|cost)\\b/gi, " ")).replace(/[,.]+$/g, "").slice(0, 95);
+  const name = clean(withoutPrice.replace(/\b(?:price|cost)\b/gi, " ")).replace(/[,.]+$/g, "").slice(0, 95);
   const categoryLabel = category === "bluecut" ? "Blue Cut Glasses" : category === "sunglasses" ? "Sunglasses" : category === "contactlens" ? "Contact Lenses" : "Eyeglasses";
   const title = clean(name.toLowerCase().includes(categoryLabel.toLowerCase()) ? name : `${name} | ${categoryLabel}`).slice(0, 70);
   const faqQuestions = library.faqTopics.slice(0, 4);
