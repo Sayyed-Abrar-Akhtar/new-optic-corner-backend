@@ -1,0 +1,14 @@
+{
+  "category": "sunglasses",
+  "primaryKeywords": [
+    { "keyword": "sunglasses in Nepal", "language": "en", "intent": "transactional", "priority": "high", "evidence": "suggested" },
+    { "keyword": "sunglasses price in Nepal", "language": "en", "intent": "transactional", "priority": "high", "evidence": "suggested" },
+    { "keyword": "सनग्लास", "language": "ne", "intent": "commercial", "priority": "medium", "evidence": "suggested" },
+    { "keyword": "sunglasses chasma", "language": "ne-Latn", "intent": "commercial", "priority": "medium", "evidence": "suggested" }
+  ],
+  "shapes": ["aviator", "wayfarer", "square", "rectangular", "round", "cat-eye", "oversized", "geometric", "rimless"],
+  "trendTerms": ["transparent frame", "slim metal frame", "oversized frame", "retro-inspired", "geometric frame", "bold acetate"],
+  "attributes": ["gender", "frameShape", "frameMaterial", "frameColour", "lensColour", "polarization", "uvRating"],
+  "faqTopics": ["How do I choose sunglasses for my face shape?", "What is the difference between polarized and regular sunglasses?", "What does UV400 mean?", "How should I clean sunglasses?", "Where can I buy sunglasses in Nepal?"],
+  "claimRules": { "polarized": "require verified product attribute", "uvProtection": "require verified rating or supplier documentation", "uv400": "never infer from appearance" }
+}
