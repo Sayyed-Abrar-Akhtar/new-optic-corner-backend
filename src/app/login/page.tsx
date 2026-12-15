@@ -37,11 +37,11 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden">
+    <main className="h-[100dvh] w-full overflow-hidden bg-slate-950 flex flex-col items-center justify-center gap-5 px-4 py-3 sm:px-6 relative">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,rgba(37,99,235,0.15),rgba(255,255,255,0))]" />
       
-      <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10 text-center space-y-3">
-        <span className="text-5xl select-none">🛡️</span>
+      <div className="w-full sm:max-w-md relative z-10 text-center space-y-2 shrink-0">
+        <span className="text-4xl select-none">🛡️</span>
         <h2 className="text-3xl font-extrabold tracking-tight text-white uppercase">
           NOC Admin Portal
         </h2>
@@ -50,8 +50,8 @@ export default function AdminLoginPage() {
         </p>
       </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md relative z-10 px-4">
-        <div className="bg-slate-900 border border-slate-800 py-8 px-6 shadow-2xl rounded-3xl space-y-6">
+      <div className="w-full sm:max-w-md relative z-10 shrink-0">
+        <div className="bg-slate-900 border border-slate-800 py-6 px-6 shadow-2xl rounded-3xl space-y-5">
           <form onSubmit={handleSubmit} className="space-y-4 text-xs">
             <div>
               <label className="block text-slate-400 font-bold mb-1.5 uppercase tracking-wide">
@@ -115,6 +115,6 @@ export default function AdminLoginPage() {
           </form>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
