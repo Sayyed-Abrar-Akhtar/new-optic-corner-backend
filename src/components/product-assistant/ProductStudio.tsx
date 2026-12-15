@@ -6,7 +6,7 @@ import { detectCategory, findKeywordSuggestions, generateLocalDraft, type Produc
 import { improveProductDraft, isWebGPUAvailable, loadBrowserModel } from "@/lib/ai/webllm-client";
 import productTemplates from "@/data/catalogue/product-templates.json";
 
-type ProductRecord = { id: string; name: string; category: string; price: number; image?: string; desc?: string };
+type ProductRecord = { id: string; name: string; category?: string; price: number; image?: string; desc?: string };
 type Message = { role: "assistant" | "user"; text: string };
 
 const inputClass = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-500";
@@ -33,7 +33,7 @@ export default function ProductStudio({ products, onSaved }: { products: Product
 
   const matches = useMemo(() => {
     const q = input.toLowerCase().trim();
-    return products.filter((p) => !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)).slice(0, 8);
+    return products.filter((p) => !q || p.name.toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q)).slice(0, 8);
   }, [products, input]);
 
   async function enableBrowserAI() {
@@ -48,7 +48,7 @@ export default function ProductStudio({ products, onSaved }: { products: Product
   }
 
   async function prepareDraft(text: string, category?: ProductCategory) {
-    setBusy(true); setError(""); setSaved(false);
+    setBusy(true); setError(""); setSaved(false); setSavedDraftId("");
     try {
       let next = generateLocalDraft(text, category);
       const keywords = findKeywordSuggestions(next.category, text);
