@@ -15,6 +15,7 @@ import {
   Clock,
 } from "lucide-react";
 import { Product as LocalProduct } from "@/types";
+import ProductStudio from "@/components/product-assistant/ProductStudio";
 
 // Strong types for Orders
 interface OrderItem {
@@ -56,7 +57,7 @@ interface OrderRecord {
 
 export default function AdminDashboardPage() {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<"orders" | "products">("orders");
+  const [activeTab, setActiveTab] = useState<"orders" | "products" | "studio">("orders");
   const [isAuth, setIsAuth] = useState(false);
 
   // Orders and products fetched lists state
@@ -96,7 +97,7 @@ export default function AdminDashboardPage() {
 
   async function fetchProducts() {
     try {
-      const res = await fetch("/api/products");
+      const res = await fetch("/api/products?includeDrafts=1", { credentials: "same-origin", cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
         setProducts(data.products || []);
@@ -302,6 +303,19 @@ export default function AdminDashboardPage() {
 
           <button
             type="button"
+            onClick={() => setActiveTab("studio")}
+            className={`w-full text-left p-4 rounded-2xl border flex items-center space-x-3 transition-all cursor-pointer ${
+              activeTab === "studio"
+                ? "border-blue-600 bg-blue-50/40 text-blue-700 dark:bg-blue-950/20 dark:text-blue-400 dark:border-blue-400 font-bold"
+                : "border-gray-200/50 bg-white hover:bg-slate-100 dark:border-slate-850 dark:bg-slate-900 text-slate-600 dark:text-slate-400 text-sm"
+            }`}
+          >
+            <span className="text-xl">✦</span>
+            <span>AI Product Studio</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setActiveTab("products")}
             className={`w-full text-left p-4 rounded-2xl border flex items-center space-x-3 transition-all cursor-pointer ${
               activeTab === "products"
@@ -316,6 +330,8 @@ export default function AdminDashboardPage() {
 
         {/* Content Panel */}
         <main className="md:col-span-9 space-y-6">
+          {activeTab === "studio" && <ProductStudio products={products} onSaved={fetchProducts} />}
+
           {/* ORDERS VIEW */}
           {activeTab === "orders" && (
             <div className="space-y-6">
@@ -623,7 +639,7 @@ export default function AdminDashboardPage() {
                         </span>
                         <div>
                           <h4 className="font-bold text-sm truncate max-w-xs">{prod.name}</h4>
-                          <p className="text-[10px] text-slate-400 capitalize">{prod.category} | रु {prod.price.toLocaleString()}</p>
+                          <p className="text-[10px] text-slate-400 capitalize">{prod.category} | रु {Number(prod.price || 0).toLocaleString()}</p>
                         </div>
                       </div>
                       <button

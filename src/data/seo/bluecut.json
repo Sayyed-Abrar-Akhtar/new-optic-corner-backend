@@ -1,0 +1,13 @@
+{
+  "category": "bluecut",
+  "primaryKeywords": [
+    { "keyword": "blue cut glasses", "language": "en", "intent": "commercial", "priority": "high", "evidence": "suggested" },
+    { "keyword": "blue light glasses in Nepal", "language": "en", "intent": "transactional", "priority": "high", "evidence": "suggested" },
+    { "keyword": "blue cut glasses price in Nepal", "language": "en", "intent": "transactional", "priority": "high", "evidence": "suggested" },
+    { "keyword": "ब्लु कट चस्मा", "language": "ne", "intent": "commercial", "priority": "high", "evidence": "suggested" },
+    { "keyword": "blue cut chasma", "language": "ne-Latn", "intent": "commercial", "priority": "medium", "evidence": "suggested" }
+  ],
+  "attributes": ["gender", "frameShape", "frameMaterial", "frameColour", "lensBrand", "blueLightFilterEvidence", "antiReflectiveCoating"],
+  "faqTopics": ["What are blue cut glasses?", "What is the difference between blue cut and anti-glare lenses?", "Can blue cut glasses be made with prescription power?", "How much do blue cut glasses cost in Nepal?", "How do I clean blue cut lenses?"],
+  "claimRules": { "blocksBlueLight": "require supplier specification", "reducesEyeStrain": "do not make medical promises", "screenProtection": "describe only verified lens properties" }
+}

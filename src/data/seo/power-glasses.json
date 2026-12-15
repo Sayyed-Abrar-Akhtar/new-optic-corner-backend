@@ -1,0 +1,13 @@
+{
+  "category": "powerglasses",
+  "primaryKeywords": [
+    { "keyword": "power glasses in Nepal", "language": "en", "intent": "transactional", "priority": "high", "evidence": "suggested" },
+    { "keyword": "prescription glasses price in Nepal", "language": "en", "intent": "transactional", "priority": "high", "evidence": "suggested" },
+    { "keyword": "पावर चस्मा", "language": "ne", "intent": "commercial", "priority": "high", "evidence": "suggested" },
+    { "keyword": "power chasma", "language": "ne-Latn", "intent": "commercial", "priority": "medium", "evidence": "suggested" }
+  ],
+  "shapes": ["rectangular", "round", "square", "browline", "oval", "half-rim", "rimless", "cat-eye"],
+  "trendTerms": ["transparent acetate", "thin metal", "vintage-inspired", "minimalist frame", "bold acetate"],
+  "attributes": ["gender", "frameShape", "frameMaterial", "frameColour", "frameWidth", "bridgeWidth", "templeLength", "prescriptionAvailability"],
+  "faqTopics": ["How do I choose frames for my face shape?", "Can I order prescription glasses online?", "How do I know my frame size?", "How do I care for eyeglasses?", "Where can I buy power glasses in Nepal?"]
+}
