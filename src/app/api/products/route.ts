@@ -15,7 +15,7 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: "Invalid product category." }, { status: 400 });
     }
     await connectToDatabase();
-    const filter: { category?: IProduct["category"]; status?: { $ne: string } } = {};
+    const filter: { category?: IProduct["category"]; status?: { $ne: IProduct["status"] } } = {};
     if (category) filter.category = category as IProduct["category"];
     if (!includeDrafts) filter.status = { $ne: "draft" };
     const dbProducts = await Product.find(filter).sort({ createdAt: -1 }).lean();
