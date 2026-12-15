@@ -4,6 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "New Optic Corner - Admin Control Desk",
   description: "Administrative console for managing frames, products, and prescriptions.",
+  robots: { index: false, follow: false, noarchive: true },
 };
 
 export default function RootLayout({
