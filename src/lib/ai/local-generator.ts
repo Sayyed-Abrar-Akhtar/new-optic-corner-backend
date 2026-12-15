@@ -40,14 +40,14 @@ export function generateLocalDraft(input: string, categoryOverride?: ProductCate
   const features = [shape, frameColour, material, /lightweight/i.test(source) ? "lightweight" : undefined].filter((item): item is string => Boolean(item));
   const library = libraries[category];
   const primaryKeyword = library.primaryKeywords[0]?.keyword || "eyewear";
-  const name = source.length > 95 ? source.slice(0, 95).trim() : source;
-  const titleParts = [name, category === "bluecut" ? "Blue Cut Glasses" : category === "sunglasses" ? "Sunglasses" : category === "contactlens" ? "Contact Lenses" : "Eyeglasses"];
-  const title = clean(titleParts.join(" | ")).slice(0, 70);
-  const localSuffix = "in Nepal";
+  const withoutPrice = priceMatch ? source.replace(priceMatch[0], " ") : source;
+  const name = clean(withoutPrice.replace(/\\b(?:price|cost)\\b/gi, " ")).replace(/[,.]+$/g, "").slice(0, 95);
+  const categoryLabel = category === "bluecut" ? "Blue Cut Glasses" : category === "sunglasses" ? "Sunglasses" : category === "contactlens" ? "Contact Lenses" : "Eyeglasses";
+  const title = clean(name.toLowerCase().includes(categoryLabel.toLowerCase()) ? name : `${name} | ${categoryLabel}`).slice(0, 70);
   const faqQuestions = library.faqTopics.slice(0, 4);
   const missingInformation = category === "contactlens"
     ? ["Brand", "Power", "Base curve", "Diameter", "Pack size", "Expiry date"].filter((key) => !new RegExp(key.replace(/ /g, ".*"), "i").test(source))
-    : ["Frame material confirmation", "Verified lens specifications", "Image"].filter((key) => !lower.includes(key.split(" ")[0].toLowerCase()));
+    : [...(!material ? ["Frame material"] : []), ...(category === "sunglasses" ? ["UV rating confirmation"] : ["Verified lens specifications"]), "Product image"];
   const desc = `${name}. Explore this ${category === "sunglasses" ? "sunglasses" : category === "bluecut" ? "blue-cut eyewear" : category === "contactlens" ? "contact lens" : "eyeglasses"} option at New Optic Corner. ${features.length ? `Known details: ${features.join(", ")}. ` : ""}Check the available product specifications, fit and price before ordering. Available for customers shopping in Nepal.`;
   return {
     name, category, ...(price ? { price } : {}), desc, ...(shape ? { shape } : {}), ...(gender ? { gender } : {}),
