@@ -12,7 +12,7 @@ export interface IProduct extends Document {
 const ProductSchema: Schema<IProduct> = new Schema({
   name: { type: String, required: true, trim: true, maxlength: 160 },
   category: { type: String, required: true, enum: ["sunglasses", "powerglasses", "contactlens", "bluecut"] },
-  price: { type: Number, min: 0, required: function(this: IProduct) { return this.status !== "draft"; } },
+  price: { type: Number, min: 0 },
   tag: { type: String },
   image: { type: String, default: "👓" },
   desc: { type: String, required: true },
