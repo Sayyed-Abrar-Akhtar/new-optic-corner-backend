@@ -91,7 +91,7 @@ export default function AdminLoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-[var(--noc-muted)] hover:text-slate-300"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-[var(--noc-muted)] hover:text-[var(--noc-ink)]"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -99,7 +99,7 @@ export default function AdminLoginPage() {
             </div>
 
             {errorMsg && (
-              <div className="bg-red-500/10 border border-red-500/30 text-red-400 p-3 rounded-xl flex items-start space-x-2 text-[11px] font-bold">
+              <div className="bg-[color-mix(in_srgb,var(--noc-danger)_10%,var(--noc-surface))] border border-[color-mix(in_srgb,var(--noc-danger)_35%,var(--noc-border))] text-[var(--noc-danger)] p-3 rounded-xl flex items-start space-x-2 text-[11px] font-bold">
                 <ShieldAlert className="w-4 h-4 shrink-0" />
                 <span>{errorMsg}</span>
               </div>
