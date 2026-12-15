@@ -645,7 +645,7 @@ export default function AdminDashboardPage() {
                       <button
                         type="button"
                         onClick={() => handleDeleteProduct(prod.id)}
-                        className="text-red-500 hover:text-red-600 p-2 hover:bg-red-50 :bg-red-950/20 rounded-xl transition-all cursor-pointer"
+                        className="text-red-500 hover:text-red-600 p-2 hover:bg-red-50 rounded-xl transition-all cursor-pointer"
                         aria-label="Delete product"
                       >
                         <Trash2 className="w-4.5 h-4.5" />
