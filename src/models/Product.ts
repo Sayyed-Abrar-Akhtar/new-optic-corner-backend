@@ -19,7 +19,8 @@ const ProductSchema: Schema<IProduct> = new Schema({
   shape: { type: String }, duration: { type: String }, lensType: { type: String },
   gender: { type: String, enum: ["men", "women", "unisex", "kids"] },
   material: { type: String }, frameColour: { type: String },
-  features: [{ type: String }],\n  sourceProductId: { type: Schema.Types.ObjectId, ref: "Product" },
+  features: [{ type: String }],
+  sourceProductId: { type: Schema.Types.ObjectId, ref: "Product" },
   status: { type: String, enum: ["draft", "published"], default: "published", index: true },
   seo: {
     title: String, metaDescription: String, slug: String, primaryKeyword: String,
